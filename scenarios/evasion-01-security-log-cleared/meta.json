@@ -1,0 +1,12 @@
+{
+  "id": "evasion-01-security-log-cleared",
+  "title": "Windows Security Audit Log Cleared (EID 1102)",
+  "category": "anti_forensics_evasion",
+  "evidence_file": "DE_1102_security_log_cleared.evtx",
+  "format": "evtx",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "upstream_commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "upstream_path": "Defense Evasion/DE_1102_security_log_cleared.evtx",
+  "upstream_license": "GPL-2.0"
+}

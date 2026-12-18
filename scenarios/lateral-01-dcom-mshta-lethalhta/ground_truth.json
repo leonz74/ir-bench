@@ -1,0 +1,11 @@
+{
+  "scenario_id": "lateral-01-dcom-mshta-lethalhta",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1021.003",
+    "T1218.005"
+  ],
+  "evidence_sha256": "155cc5da10cb63a7fb69747c440796be17d1f4230ba24e7cb45423bdd9c368b6",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES/blob/4ceed2f4706daf601c212a8f91c113dd85349a2c/Lateral%20Movement/LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1.evtx"
+}

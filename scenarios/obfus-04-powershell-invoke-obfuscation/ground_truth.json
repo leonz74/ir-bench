@@ -1,0 +1,11 @@
+{
+  "scenario_id": "obfus-04-powershell-invoke-obfuscation",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1059.001",
+    "T1027"
+  ],
+  "evidence_sha256": "b1d7c3411053a4190c93657265679958228b4bdb97652984c1564a67fcfab167",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/Yamato-Security/hayabusa-sample-evtx/blob/0845333ecb4afcf64c55c6e10946383f168f308c/DeepBlueCLI/Powershell-Invoke-Obfuscation-encoding-menu.evtx"
+}

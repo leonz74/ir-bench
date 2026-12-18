@@ -1,0 +1,8 @@
+{
+  "scenario_id": "benign-03-ssh-normal-kex",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "88060028d190e379fc63b0fdb3c0e3f3d785b056657d3a53dc4fb8d6f92e50d7",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/zeek/zeek/blob/7077fafd426e40c0834e35f60273b3db88d71041/testing/btest/Traces/ssh/diffie-hellman-group14-sha256%40ssh.com.pcap"
+}

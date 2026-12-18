@@ -1,0 +1,10 @@
+{
+  "scenario_id": "evasion-01-security-log-cleared",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1070.001"
+  ],
+  "evidence_sha256": "a0615707b547a2ac254688fd725c3c590f62440fc9b7947c2843dd40498a39e8",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES/blob/4ceed2f4706daf601c212a8f91c113dd85349a2c/Defense%20Evasion/DE_1102_security_log_cleared.evtx"
+}

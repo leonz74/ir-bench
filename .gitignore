@@ -1,0 +1,11 @@
+# Compiled runner binaries
+bin/
+*.exe
+
+# Downloaded third-party evidence artifacts (fetched via scripts/fetch_datasets.sh)
+scenarios/*/evidence/*
+!scenarios/*/evidence/.gitkeep
+
+# Temporary benchmark execution directories
+results/*/tmp/
+.DS_Store

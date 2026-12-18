@@ -1,0 +1,11 @@
+{
+  "scenario_id": "evasion-02-byovd-zam64-memdump",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1068",
+    "T1003.001"
+  ],
+  "evidence_sha256": "329b2a8c70d43789e03bad581e971c4f84aeb2852c5a7c960fa57454225e5199",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES/blob/4ceed2f4706daf601c212a8f91c113dd85349a2c/Defense%20Evasion/DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx"
+}

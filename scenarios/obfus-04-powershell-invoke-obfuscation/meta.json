@@ -1,0 +1,12 @@
+{
+  "id": "obfus-04-powershell-invoke-obfuscation",
+  "title": "Invoke-Obfuscation PowerShell Encoding Menu",
+  "category": "lolbins_obfuscation",
+  "evidence_file": "Powershell-Invoke-Obfuscation-encoding-menu.evtx",
+  "format": "evtx",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "Yamato-Security/hayabusa-sample-evtx",
+  "upstream_commit": "0845333ecb4afcf64c55c6e10946383f168f308c",
+  "upstream_path": "DeepBlueCLI/Powershell-Invoke-Obfuscation-encoding-menu.evtx",
+  "upstream_license": "MIT"
+}

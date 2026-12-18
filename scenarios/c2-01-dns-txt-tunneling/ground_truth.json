@@ -1,0 +1,10 @@
+{
+  "scenario_id": "c2-01-dns-txt-tunneling",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1071.004"
+  ],
+  "evidence_sha256": "17492c2b577101d57c12f8a0122c3c76d327592e2f1d3b4247db2e5eb01299a3",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES/blob/4ceed2f4706daf601c212a8f91c113dd85349a2c/Command%20and%20Control/cmds%20over%20dns%20txt%20queries%20and%20reponses.pcap"
+}

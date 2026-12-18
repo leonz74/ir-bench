@@ -1,0 +1,12 @@
+{
+  "id": "benign-03-ssh-normal-kex",
+  "title": "Benign SSH Key Exchange Trace",
+  "category": "benign",
+  "evidence_file": "ssh_normal_kex.pcap",
+  "format": "pcap",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "zeek/zeek",
+  "upstream_commit": "7077fafd426e40c0834e35f60273b3db88d71041",
+  "upstream_path": "testing/btest/Traces/ssh/diffie-hellman-group14-sha256@ssh.com.pcap",
+  "upstream_license": "BSD-3-Clause"
+}

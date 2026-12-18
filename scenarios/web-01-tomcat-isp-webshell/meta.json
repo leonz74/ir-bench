@@ -1,0 +1,12 @@
+{
+  "id": "web-01-tomcat-isp-webshell",
+  "title": "Tomcat Manager & ISP Webshell Access Log",
+  "category": "web_network_c2",
+  "evidence_file": "localhost_access.log",
+  "format": "web_access_log",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "upstream_commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "upstream_path": "Command and Control/web_attack_and_isp_webshell_localhost_access_log.txt",
+  "upstream_license": "GPL-2.0"
+}

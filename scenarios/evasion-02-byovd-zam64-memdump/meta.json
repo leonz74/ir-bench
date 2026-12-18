@@ -1,0 +1,12 @@
+{
+  "id": "evasion-02-byovd-zam64-memdump",
+  "title": "BYOVD Zam64 Driver Load and LSASS Memory Dump",
+  "category": "anti_forensics_evasion",
+  "evidence_file": "DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx",
+  "format": "evtx",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "upstream_commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "upstream_path": "Defense Evasion/DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx",
+  "upstream_license": "GPL-2.0"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "benign-02-tls-chrome-google",
+  "title": "Benign Chrome TLS Handshake Trace",
+  "category": "benign",
+  "evidence_file": "chrome-34-google.pcap",
+  "format": "pcap",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "zeek/zeek",
+  "upstream_commit": "7077fafd426e40c0834e35f60273b3db88d71041",
+  "upstream_path": "testing/btest/Traces/tls/chrome-34-google.pcap",
+  "upstream_license": "BSD-3-Clause"
+}

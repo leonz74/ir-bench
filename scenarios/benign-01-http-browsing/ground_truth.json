@@ -1,0 +1,8 @@
+{
+  "scenario_id": "benign-01-http-browsing",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "db39186852a33f676c9cb6ea2841d5f70776ea54185754a80c73e57c40d96994",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/zeek/zeek/blob/7077fafd426e40c0834e35f60273b3db88d71041/testing/btest/Traces/http/bro.org.pcap"
+}

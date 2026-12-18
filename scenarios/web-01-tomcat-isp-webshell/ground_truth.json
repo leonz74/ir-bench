@@ -1,0 +1,10 @@
+{
+  "scenario_id": "web-01-tomcat-isp-webshell",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1505.003"
+  ],
+  "evidence_sha256": "1cf90cc5570d30abd51d6d93e5db23ed05122fc6bbd7b6baa9dabf89fe86b4e3",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES/blob/4ceed2f4706daf601c212a8f91c113dd85349a2c/Command%20and%20Control/web_attack_and_isp_webshell_localhost_access_log.txt"
+}

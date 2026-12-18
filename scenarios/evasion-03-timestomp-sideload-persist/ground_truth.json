@@ -1,0 +1,12 @@
+{
+  "scenario_id": "evasion-03-timestomp-sideload-persist",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1070.006",
+    "T1574.002",
+    "T1547.001"
+  ],
+  "evidence_sha256": "ce94f2bd83c0adf2381afee0f3714b41aef4ae0997350b3aa039d7947865164c",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/Yamato-Security/hayabusa-sample-evtx/blob/0845333ecb4afcf64c55c6e10946383f168f308c/EVTX-ATTACK-SAMPLES/AutomatedTestingTools/Malware/DE_timestomp_and_dll_sideloading_and_RunPersist.evtx"
+}

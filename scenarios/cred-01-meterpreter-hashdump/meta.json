@@ -1,0 +1,12 @@
+{
+  "id": "cred-01-meterpreter-hashdump",
+  "title": "Meterpreter Credential Hashdump Process Chain",
+  "category": "credential_lateral",
+  "evidence_file": "CA_sysmon_hashdump_cmd_meterpreter.evtx",
+  "format": "evtx",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "upstream_commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "upstream_path": "Credential Access/CA_sysmon_hashdump_cmd_meterpreter.evtx",
+  "upstream_license": "GPL-2.0"
+}

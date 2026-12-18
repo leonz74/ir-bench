@@ -1,0 +1,12 @@
+{
+  "id": "lolbin-03-rundll32-mshta-schtask",
+  "title": "Chained rundll32 + mshta + Scheduled Task Execution",
+  "category": "lolbins_obfuscation",
+  "evidence_file": "exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx",
+  "format": "evtx",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "upstream_commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "upstream_path": "Execution/exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx",
+  "upstream_license": "GPL-2.0"
+}

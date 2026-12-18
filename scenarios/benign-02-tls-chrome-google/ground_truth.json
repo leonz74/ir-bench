@@ -1,0 +1,8 @@
+{
+  "scenario_id": "benign-02-tls-chrome-google",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "706d75a08f7db96cb0877815c9b682df3eab475012606ca074d3a5b47229ab4f",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/zeek/zeek/blob/7077fafd426e40c0834e35f60273b3db88d71041/testing/btest/Traces/tls/chrome-34-google.pcap"
+}

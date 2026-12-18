@@ -1,0 +1,12 @@
+{
+  "id": "evasion-03-timestomp-sideload-persist",
+  "title": "Timestomp + DLL Sideloading + Run Key Persistence",
+  "category": "anti_forensics_evasion",
+  "evidence_file": "DE_timestomp_and_dll_sideloading_and_RunPersist.evtx",
+  "format": "evtx",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "Yamato-Security/hayabusa-sample-evtx",
+  "upstream_commit": "0845333ecb4afcf64c55c6e10946383f168f308c",
+  "upstream_path": "EVTX-ATTACK-SAMPLES/AutomatedTestingTools/Malware/DE_timestomp_and_dll_sideloading_and_RunPersist.evtx",
+  "upstream_license": "GPL-2.0"
+}

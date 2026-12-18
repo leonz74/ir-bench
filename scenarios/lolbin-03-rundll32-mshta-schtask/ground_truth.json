@@ -1,0 +1,12 @@
+{
+  "scenario_id": "lolbin-03-rundll32-mshta-schtask",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1218.005",
+    "T1218.011",
+    "T1053.005"
+  ],
+  "evidence_sha256": "fb5679aec77dc45a35902f705b513811dfea0f2f93c9c8503464a20270c3222f",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES/blob/4ceed2f4706daf601c212a8f91c113dd85349a2c/Execution/exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx"
+}

@@ -1,0 +1,10 @@
+{
+  "scenario_id": "cred-01-meterpreter-hashdump",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1003"
+  ],
+  "evidence_sha256": "897206ca4c3c427753fde880970048494cd5a99be9aaba6154b4e3ac499e24c9",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES/blob/4ceed2f4706daf601c212a8f91c113dd85349a2c/Credential%20Access/CA_sysmon_hashdump_cmd_meterpreter.evtx"
+}

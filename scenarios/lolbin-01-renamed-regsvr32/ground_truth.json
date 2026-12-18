@@ -1,0 +1,10 @@
+{
+  "scenario_id": "lolbin-01-renamed-regsvr32",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1218.010"
+  ],
+  "evidence_sha256": "4baa0bc603d1e8b50212e60931431c5c6f7bf35fcdedb80bf6ab1fc77907ec04",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES/blob/4ceed2f4706daf601c212a8f91c113dd85349a2c/Execution/exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.evtx"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "lolbin-01-renamed-regsvr32",
+  "title": "Renamed regsvr32 + scrobj.dll LOLBin Execution",
+  "category": "lolbins_obfuscation",
+  "evidence_file": "exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.evtx",
+  "format": "evtx",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "sbousseaden/EVTX-ATTACK-SAMPLES",
+  "upstream_commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "upstream_path": "Execution/exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.evtx",
+  "upstream_license": "GPL-2.0"
+}
