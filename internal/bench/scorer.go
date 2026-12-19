@@ -28,12 +28,28 @@ type caseReportJSON struct {
 		MITRETechID string `json:"mitre_tech_id"`
 		RuleID      string `json:"rule_id"`
 	} `json:"rule_matches"`
+	Claims []struct {
+		ClaimID   string `json:"claim_id"`
+		Category  string `json:"category"`
+		Status    string `json:"status"`
+		Citations []struct {
+			AnchorID     string `json:"anchor_id"`
+			Domain       string `json:"domain"`
+			ArtifactKind string `json:"artifact_kind"`
+			Verified     bool   `json:"verified"`
+			VerifyMethod string `json:"verify_method"`
+			VerifyDetail string `json:"verify_detail"`
+		} `json:"citations"`
+	} `json:"claims"`
 	ClaimVerification *struct {
 		TotalClaims          int     `json:"total_claims"`
 		VerifiedClaims       int     `json:"verified_claims"`
+		TotalCitations       int     `json:"total_citations"`
+		VerifiedCitations    int     `json:"verified_citations"`
 		CitationValidityRate float64 `json:"citation_validity_rate"`
 	} `json:"claim_verification"`
 	LLMDiagnostics *struct {
+		Model         string         `json:"model"`
 		TotalTokens   int            `json:"total_tokens"`
 		TokensByPhase map[string]int `json:"tokens_by_phase"`
 		Errors        []any          `json:"errors"`
@@ -73,12 +89,19 @@ func ParseCaseReport(reportPath string, sc Scenario, mode RunMode, wallSec float
 	if cr.ClaimVerification != nil {
 		res.TotalClaims = cr.ClaimVerification.TotalClaims
 		res.VerifiedClaims = cr.ClaimVerification.VerifiedClaims
+		res.TotalCitations = cr.ClaimVerification.TotalCitations
+		res.VerifiedCitations = cr.ClaimVerification.VerifiedCitations
 		res.CitationValidity = cr.ClaimVerification.CitationValidityRate
 	}
+	res.CitationFailures = extractCitationFailures(cr)
 	if cr.LLMDiagnostics != nil {
+		res.LLMModel = strings.TrimSpace(cr.LLMDiagnostics.Model)
 		res.TotalTokens = cr.LLMDiagnostics.TotalTokens
 		res.TokensByPhase = cr.LLMDiagnostics.TokensByPhase
 		res.LLMErrors = len(cr.LLMDiagnostics.Errors)
+		if cost, _ := EstimateBlendedCostUSD(mode, res.TotalTokens, res.LLMModel, 0); cost > 0 {
+			res.EstimatedCostUSD = cost
+		}
 	}
 
 	res.SignalDetected = res.FactsCount > 0 || res.RuleMatchesCount > 0 || predClass == "INTRUSION"
@@ -155,8 +178,87 @@ func matchExpectedMITRE(expected []string, observed map[string]bool) []string {
 	return hits
 }
 
-// SummarizeMode computes aggregate classification, signal, MITRE, citation, and resource metrics for one mode.
+func extractCitationFailures(cr caseReportJSON) []CitationFailure {
+	var out []CitationFailure
+	for _, cl := range cr.Claims {
+		for _, cit := range cl.Citations {
+			if cit.Verified {
+				continue
+			}
+			method := strings.TrimSpace(cit.VerifyMethod)
+			if method == "" {
+				method = "UNKNOWN"
+			}
+			detail := strings.TrimSpace(cit.VerifyDetail)
+			if detail == "" {
+				detail = "(none)"
+			}
+			out = append(out, CitationFailure{
+				ClaimID:       strings.TrimSpace(cl.ClaimID),
+				ClaimCategory: strings.TrimSpace(cl.Category),
+				ClaimStatus:   strings.TrimSpace(cl.Status),
+				AnchorID:      strings.TrimSpace(cit.AnchorID),
+				Domain:        strings.TrimSpace(cit.Domain),
+				ArtifactKind:  strings.TrimSpace(cit.ArtifactKind),
+				VerifyMethod:  method,
+				VerifyDetail:  detail,
+			})
+		}
+	}
+	return out
+}
+
+// CostEstimateMethodology documents the blended USD/1M-token pricing assumption used when separate prompt/completion token counts are absent.
+const CostEstimateMethodology = "Blended USD per 1M total tokens (assumes ~80% input / 20% output when separate counts are unavailable); override via --cost-per-1m-tokens."
+
+// EstimateBlendedCostUSD estimates API cost for a scenario run and returns (usd, assumedRatePer1M).
+func EstimateBlendedCostUSD(mode RunMode, totalTokens int, model string, overrideUSDPer1M float64) (float64, float64) {
+	if mode == ModeNoLLM || totalTokens <= 0 {
+		return 0, 0
+	}
+	rate := overrideUSDPer1M
+	if rate <= 0 {
+		rate = defaultBlendedUSDPer1M(mode, model)
+	}
+	if rate <= 0 {
+		return 0, 0
+	}
+	usd := float64(totalTokens) / 1_000_000.0 * rate
+	return round6(usd), round4(rate)
+}
+
+func defaultBlendedUSDPer1M(mode RunMode, model string) float64 {
+	m := strings.ToLower(strings.TrimSpace(model))
+	if mode == ModeLocalSmall && (m == "" || strings.Contains(m, "ollama") || strings.Contains(m, "local") || strings.Contains(m, "qwen") || strings.Contains(m, "llama")) {
+		return 0
+	}
+	switch {
+	case strings.Contains(m, "ollama") || strings.Contains(m, "local"):
+		return 0
+	case strings.Contains(m, "deepseek-reasoner") || strings.Contains(m, "deepseek-r1"):
+		return 0.88 // 80% $0.55 input + 20% $2.19 output
+	case strings.Contains(m, "deepseek"):
+		return 0.44 // 80% $0.27 input + 20% $1.10 output
+	case strings.Contains(m, "4o-mini"):
+		return 0.24 // 80% $0.15 input + 20% $0.60 output
+	case strings.Contains(m, "gpt-4o"):
+		return 4.00 // 80% $2.50 input + 20% $10.00 output
+	case strings.Contains(m, "claude") || strings.Contains(m, "sonnet"):
+		return 5.40 // 80% $3.00 input + 20% $15.00 output
+	case strings.Contains(m, "gemini"):
+		return 0.50
+	default:
+		return 0.50 // Conservative OpenAI-compatible blended fallback
+	}
+}
+
+// SummarizeMode computes aggregate SOCBench, classification, signal, MITRE, citation, and resource metrics for one mode.
 func SummarizeMode(mode RunMode, results []ScenarioResult) ModeSummary {
+	return SummarizeModeWithCost(mode, results, 0)
+}
+
+// SummarizeModeWithCost computes aggregate metrics with an optional blended USD/1M-token override.
+func SummarizeModeWithCost(mode RunMode, results []ScenarioResult, costOverrideUSDPer1M float64) ModeSummary {
 	s := ModeSummary{
 		Mode:       mode,
 		ByCategory: make(map[string]CategoryMetrics),
@@ -168,10 +270,17 @@ func SummarizeMode(mode RunMode, results []ScenarioResult) ModeSummary {
 		citationRuns  int
 		sumClaims     int
 		sumVerified   int
+		totalCites    int
+		verifiedCites int
 		intrusionHit  int
 		signalHit     int
 		mitreExpected int
 		mitreHit      int
+		sumCostUSD    float64
+		allFailures   []struct {
+			scenarioID string
+			failure    CitationFailure
+		}
 	)
 
 	catBuckets := make(map[string][]ScenarioResult)
@@ -184,6 +293,13 @@ func SummarizeMode(mode RunMode, results []ScenarioResult) ModeSummary {
 		walls = append(walls, r.WallSeconds)
 		s.TotalWallSeconds += r.WallSeconds
 		s.TotalTokens += r.TotalTokens
+		s.LLMErrorsTotal += r.LLMErrors
+
+		costUSD := r.EstimatedCostUSD
+		if costOverrideUSDPer1M > 0 || (costUSD == 0 && r.TotalTokens > 0 && mode != ModeNoLLM) {
+			costUSD, _ = EstimateBlendedCostUSD(mode, r.TotalTokens, r.LLMModel, costOverrideUSDPer1M)
+		}
+		sumCostUSD += costUSD
 
 		if r.Error != "" {
 			s.ErrorCount++
@@ -193,6 +309,14 @@ func SummarizeMode(mode RunMode, results []ScenarioResult) ModeSummary {
 			citationRuns++
 			sumClaims += r.TotalClaims
 			sumVerified += r.VerifiedClaims
+		}
+		totalCites += r.TotalCitations
+		verifiedCites += r.VerifiedCitations
+		for _, cf := range r.CitationFailures {
+			allFailures = append(allFailures, struct {
+				scenarioID string
+				failure    CitationFailure
+			}{scenarioID: r.ScenarioID, failure: cf})
 		}
 
 		switch r.ExpectedClass {
@@ -231,6 +355,11 @@ func SummarizeMode(mode RunMode, results []ScenarioResult) ModeSummary {
 		}
 	}
 
+	s.TotalClaims = sumClaims
+	s.VerifiedClaims = sumVerified
+	s.TotalCitations = totalCites
+	s.VerifiedCitations = verifiedCites
+
 	if s.TP+s.FP > 0 {
 		s.Precision = round4(float64(s.TP) / float64(s.TP+s.FP))
 	}
@@ -250,6 +379,9 @@ func SummarizeMode(mode RunMode, results []ScenarioResult) ModeSummary {
 	if citationRuns > 0 {
 		s.MeanCitationValidity = round4(sumCitations / float64(citationRuns))
 	}
+	if totalCites > 0 {
+		s.WeightedCitationValidity = round4(float64(verifiedCites) / float64(totalCites))
+	}
 	if sumClaims > 0 {
 		s.VerifiedClaimRate = round4(float64(sumVerified) / float64(sumClaims))
 	}
@@ -257,13 +389,111 @@ func SummarizeMode(mode RunMode, results []ScenarioResult) ModeSummary {
 		s.MeanWallSeconds = round2(s.TotalWallSeconds / float64(s.Scenarios))
 		s.TotalWallSeconds = round2(s.TotalWallSeconds)
 		s.MeanTokens = round2(float64(s.TotalTokens) / float64(s.Scenarios))
-		s.P50WallSeconds = round2(medianFloat64(walls))
+		s.P50WallSeconds = round2(percentileFloat64(walls, 0.50))
+		s.P95WallSeconds = round2(percentileFloat64(walls, 0.95))
+		s.TotalEstimatedCostUSD = round6(sumCostUSD)
+		s.MeanEstimatedCostUSD = round6(sumCostUSD / float64(s.Scenarios))
+	}
+	if s.TotalTokens > 0 && s.TotalEstimatedCostUSD > 0 {
+		s.AssumedUSDPer1MTokens = round4(s.TotalEstimatedCostUSD / float64(s.TotalTokens) * 1_000_000.0)
+	}
+
+	if len(allFailures) > 0 {
+		s.CitationFailures = buildCitationFailureBreakdown(allFailures)
+	}
+
+	s.SOCBench = SOCBenchPillars{
+		Efficacy: SOCBenchEfficacy{
+			Recall:       s.Recall,
+			Precision:    s.Precision,
+			F1:           s.F1,
+			FPR:          s.FPR,
+			SignalRecall: s.SignalRecall,
+			MITRERecall:  s.MITRERecall,
+		},
+		Latency: SOCBenchLatency{
+			MeanWallSeconds:  s.MeanWallSeconds,
+			P50WallSeconds:   s.P50WallSeconds,
+			P95WallSeconds:   s.P95WallSeconds,
+			TotalWallSeconds: s.TotalWallSeconds,
+		},
+		Cost: SOCBenchCost{
+			TotalTokens:           s.TotalTokens,
+			MeanTokens:            s.MeanTokens,
+			TotalEstimatedCostUSD: s.TotalEstimatedCostUSD,
+			MeanEstimatedCostUSD:  s.MeanEstimatedCostUSD,
+			AssumedUSDPer1MTokens: s.AssumedUSDPer1MTokens,
+		},
+		Reliability: SOCBenchReliability{
+			MeanCitationValidity:     s.MeanCitationValidity,
+			WeightedCitationValidity: s.WeightedCitationValidity,
+			VerifiedClaimRate:        s.VerifiedClaimRate,
+			ErrorCount:               s.ErrorCount,
+			LLMErrorsTotal:           s.LLMErrorsTotal,
+		},
 	}
 
 	for cat, crs := range catBuckets {
 		s.ByCategory[cat] = summarizeCategory(cat, crs)
 	}
 	return s
+}
+
+func buildCitationFailureBreakdown(entries []struct {
+	scenarioID string
+	failure    CitationFailure
+}) *CitationFailureBreakdown {
+	byMethod := make(map[string]int)
+	type key struct{ method, detail string }
+	type agg struct {
+		count     int
+		scenarios map[string]bool
+	}
+	byDetail := make(map[key]*agg)
+
+	for _, e := range entries {
+		m := e.failure.VerifyMethod
+		d := e.failure.VerifyDetail
+		byMethod[m]++
+		k := key{method: m, detail: d}
+		a, ok := byDetail[k]
+		if !ok {
+			a = &agg{scenarios: make(map[string]bool)}
+			byDetail[k] = a
+		}
+		a.count++
+		a.scenarios[e.scenarioID] = true
+	}
+
+	reasons := make([]CitationFailureReason, 0, len(byDetail))
+	for k, a := range byDetail {
+		scs := make([]string, 0, len(a.scenarios))
+		for sid := range a.scenarios {
+			scs = append(scs, sid)
+		}
+		sort.Strings(scs)
+		reasons = append(reasons, CitationFailureReason{
+			VerifyMethod: k.method,
+			VerifyDetail: k.detail,
+			Count:        a.count,
+			Scenarios:    scs,
+		})
+	}
+	sort.Slice(reasons, func(i, j int) bool {
+		if reasons[i].Count != reasons[j].Count {
+			return reasons[i].Count > reasons[j].Count
+		}
+		if reasons[i].VerifyMethod != reasons[j].VerifyMethod {
+			return reasons[i].VerifyMethod < reasons[j].VerifyMethod
+		}
+		return reasons[i].VerifyDetail < reasons[j].VerifyDetail
+	})
+
+	return &CitationFailureBreakdown{
+		TotalUnverifiedCitations: len(entries),
+		ByVerifyMethod:           byMethod,
+		ByVerifyDetail:           reasons,
+	}
 }
 
 func summarizeCategory(cat string, results []ScenarioResult) CategoryMetrics {
@@ -339,25 +569,44 @@ func BuildAblationDeltas(modes []RunMode, summaries map[RunMode]ModeSummary) []A
 			MITRERecallDelta:      round4(cur.MITRERecall - base.MITRERecall),
 			CitationValidityDelta: round4(cur.MeanCitationValidity - base.MeanCitationValidity),
 			MeanWallSecondsDelta:  round2(cur.MeanWallSeconds - base.MeanWallSeconds),
+			P50WallSecondsDelta:   round2(cur.P50WallSeconds - base.P50WallSeconds),
+			P95WallSecondsDelta:   round2(cur.P95WallSeconds - base.P95WallSeconds),
 			TotalTokens:           cur.TotalTokens,
 			MeanTokens:            cur.MeanTokens,
+			TotalEstimatedCostUSD: cur.TotalEstimatedCostUSD,
+			MeanEstimatedCostUSD:  cur.MeanEstimatedCostUSD,
 		})
 	}
 	return deltas
 }
 
-func medianFloat64(vals []float64) float64 {
+func percentileFloat64(vals []float64, p float64) float64 {
 	if len(vals) == 0 {
 		return 0
 	}
+	if p <= 0 {
+		cp := append([]float64(nil), vals...)
+		sort.Float64s(cp)
+		return cp[0]
+	}
+	if p >= 1 {
+		cp := append([]float64(nil), vals...)
+		sort.Float64s(cp)
+		return cp[len(cp)-1]
+	}
 	cp := append([]float64(nil), vals...)
 	sort.Float64s(cp)
-	mid := len(cp) / 2
-	if len(cp)%2 == 1 {
-		return cp[mid]
+	pos := p * float64(len(cp)-1)
+	lo := int(math.Floor(pos))
+	hi := int(math.Ceil(pos))
+	if lo == hi {
+		return cp[lo]
 	}
-	return (cp[mid-1] + cp[mid]) / 2.0
+	return cp[lo] + (pos-float64(lo))*(cp[hi]-cp[lo])
 }
+
+func medianFloat64(vals []float64) float64 { return percentileFloat64(vals, 0.50) }
 
 func round2(v float64) float64 { return math.Round(v*100) / 100 }
 func round4(v float64) float64 { return math.Round(v*10000) / 10000 }
+func round6(v float64) float64 { return math.Round(v*1000000) / 1000000 }

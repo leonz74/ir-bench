@@ -31,19 +31,28 @@ An independent, black-box, reproducible incident-response evaluation harness and
 CGO_ENABLED=0 go test -v -count=1 ./...
 CGO_ENABLED=0 go run ./cmd/ir-bench --verify-only
 
-# 3. Run black-box ablation against compiled ir-workbench (set LLM key or ~/.env for delta/full)
+# 4. Run black-box ablation against compiled ir-workbench (set LLM key or ~/.env for delta/full)
 CGO_ENABLED=0 go run ./cmd/ir-bench \
   --bin ../auto-ir-agent/bin/ir-workbench \
   --scenarios-dir ./scenarios \
   --modes no-llm,delta \
+  --cost-per-1m-tokens 0 \
   --out ./results/latest
+
+# 5. Compare two benchmark summaries (exits non-zero on regression when --fail-on-regression is set)
+CGO_ENABLED=0 go run ./cmd/ir-bench diff \
+  --out ./results/diff.md \
+  ./results/v0.1-baseline/summary.json \
+  ./results/v0.2-pre/summary.json
 ```
 
-## Metrics Reported
+## Metrics Reported (SOCBench 4 Pillars)
 
-- **Recall (Verdict)**: Fraction of `INTRUSION` scenarios whose final verdict is `CONFIRMED_INTRUSION` or `SUSPICIOUS_ACTIVITY` (`INCONCLUSIVE_EVIDENCE_GAP` counts conservatively as `FN` for verdict recall, tracked separately).
-- **Signal Recall**: Fraction of `INTRUSION` scenarios that surface anchored `chronological_facts` or `rule_matches` (separates signal extraction from final verdict thresholding on single-artifact samples).
-- **FPR**: Fraction of `BENIGN` scenarios misclassified as `CONFIRMED_INTRUSION` or `SUSPICIOUS_ACTIVITY`.
-- **MITRE Recall**: Fraction of `INTRUSION` scenarios whose facts or rule matches hit at least one expected MITRE ATT&CK technique (or base technique family).
-- **Citation Validity / Verified Claim Rate**: Exact cryptographic citation verification rate emitted by `claim_verification`.
-- **Wall Time & Token Cost**: End-to-end subprocess duration and LLM tokens by mode (`--no-llm` vs `--llm-mode delta`).
+- **Efficacy**:
+  - **Recall (Verdict)**: Fraction of `INTRUSION` scenarios whose final verdict is `CONFIRMED_INTRUSION` or `SUSPICIOUS_ACTIVITY` (`INCONCLUSIVE_EVIDENCE_GAP` counts conservatively as `FN` for verdict recall, tracked separately).
+  - **Signal Recall**: Fraction of `INTRUSION` scenarios that surface anchored `chronological_facts` or `rule_matches` (separates signal extraction from final verdict thresholding on single-artifact samples).
+  - **FPR**: Fraction of `BENIGN` scenarios misclassified as `CONFIRMED_INTRUSION` or `SUSPICIOUS_ACTIVITY`.
+  - **Precision / F1** and **MITRE Recall**: Fraction of `INTRUSION` scenarios whose facts or rule matches hit at least one expected MITRE ATT&CK technique (or base technique family).
+- **Latency**: End-to-end subprocess duration (**Mean**, **P50**, **P95**, and **Total** wall seconds) by mode (`--no-llm` vs `--llm-mode delta`).
+- **Cost**: LLM token consumption (**Mean** and **Total**) and estimated blended USD cost (auto-estimated by model name using ~80% input / 20% output assumptions, or overridden via `--cost-per-1m-tokens`).
+- **Reliability**: **Mean Citation Validity**, **Weighted Citation Validity** (`verified_citations / total_citations`), **Verified Claim Rate**, subprocess/LLM error counts, and a **Citation Failure Diagnostics** breakdown grouped by (`verify_method`, `verify_detail`).

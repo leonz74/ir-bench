@@ -1,0 +1,2422 @@
+{
+  "generated_at": "2026-12-19T06:12:42.138238Z",
+  "binary_path": "ir-workbench",
+  "scenarios_dir": "scenarios",
+  "scenario_count": 14,
+  "cost_estimate_methodology": "Blended USD per 1M total tokens (assumes ~80% input / 20% output when separate counts are unavailable); override via --cost-per-1m-tokens.",
+  "modes": [
+    "no-llm",
+    "delta"
+  ],
+  "summaries": {
+    "delta": {
+      "mode": "delta",
+      "scenarios": 14,
+      "intrusion_total": 11,
+      "benign_total": 3,
+      "tp": 11,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "benign_exact_tn": 1,
+      "inconclusive_on_attack": 0,
+      "inconclusive_on_benign": 2,
+      "error_count": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "fpr": 0,
+      "signal_recall": 1,
+      "mitre_recall": 1,
+      "total_claims": 89,
+      "verified_claims": 72,
+      "total_citations": 256,
+      "verified_citations": 157,
+      "mean_citation_validity": 0.6496,
+      "weighted_citation_validity": 0.6133,
+      "verified_claim_rate": 0.809,
+      "mean_wall_seconds": 77.33,
+      "p50_wall_seconds": 73.05,
+      "p95_wall_seconds": 161.58,
+      "total_wall_seconds": 1082.66,
+      "total_tokens": 1100378,
+      "mean_tokens": 78598.43,
+      "total_estimated_cost_usd": 0.484167,
+      "mean_estimated_cost_usd": 0.034583,
+      "assumed_usd_per_1m_tokens": 0.44,
+      "socbench": {
+        "efficacy": {
+          "recall": 1,
+          "precision": 1,
+          "f1": 1,
+          "fpr": 0,
+          "signal_recall": 1,
+          "mitre_recall": 1
+        },
+        "latency": {
+          "mean_wall_seconds": 77.33,
+          "p50_wall_seconds": 73.05,
+          "p95_wall_seconds": 161.58,
+          "total_wall_seconds": 1082.66
+        },
+        "cost": {
+          "total_tokens": 1100378,
+          "mean_tokens": 78598.43,
+          "total_estimated_cost_usd": 0.484167,
+          "mean_estimated_cost_usd": 0.034583,
+          "assumed_usd_per_1m_tokens": 0.44
+        },
+        "reliability": {
+          "mean_citation_validity": 0.6496,
+          "weighted_citation_validity": 0.6133,
+          "verified_claim_rate": 0.809,
+          "error_count": 0,
+          "llm_errors_total": 0
+        }
+      },
+      "citation_failures": {
+        "total_unverified_citations": 99,
+        "by_verify_method": {
+          "RAW_BYTES_MISMATCH": 1,
+          "RESULT_QUOTE_MISMATCH": 98
+        },
+        "by_verify_detail": [
+          {
+            "verify_method": "RESULT_QUOTE_MISMATCH",
+            "verify_detail": "result_quote not found verbatim in verified evidence snippet",
+            "count": 98,
+            "scenarios": [
+              "c2-01-dns-txt-tunneling",
+              "evasion-01-security-log-cleared",
+              "evasion-02-byovd-zam64-memdump",
+              "evasion-03-timestomp-sideload-persist",
+              "lateral-01-dcom-mshta-lethalhta",
+              "lolbin-01-renamed-regsvr32",
+              "lolbin-03-rundll32-mshta-schtask",
+              "obfus-04-powershell-invoke-obfuscation"
+            ]
+          },
+          {
+            "verify_method": "RAW_BYTES_MISMATCH",
+            "verify_detail": "line range exceeds non-truncated file_contents line count",
+            "count": 1,
+            "scenarios": [
+              "c2-01-dns-txt-tunneling"
+            ]
+          }
+        ]
+      },
+      "by_category": {
+        "anti_forensics_evasion": {
+          "category": "anti_forensics_evasion",
+          "scenarios": 3,
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "inconclusive": 0,
+          "errors": 0,
+          "recall": 1,
+          "fpr": 0,
+          "signal_recall": 1,
+          "mean_wall_seconds": 105.87,
+          "mean_tokens": 77183
+        },
+        "benign": {
+          "category": "benign",
+          "scenarios": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "inconclusive": 2,
+          "errors": 0,
+          "recall": 0,
+          "fpr": 0,
+          "signal_recall": 0,
+          "mean_wall_seconds": 20.87,
+          "mean_tokens": 52910
+        },
+        "credential_lateral": {
+          "category": "credential_lateral",
+          "scenarios": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "inconclusive": 0,
+          "errors": 0,
+          "recall": 1,
+          "fpr": 0,
+          "signal_recall": 1,
+          "mean_wall_seconds": 77.37,
+          "mean_tokens": 71919.5
+        },
+        "lolbins_obfuscation": {
+          "category": "lolbins_obfuscation",
+          "scenarios": 4,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "inconclusive": 0,
+          "errors": 0,
+          "recall": 1,
+          "fpr": 0,
+          "signal_recall": 1,
+          "mean_wall_seconds": 73.78,
+          "mean_tokens": 47512.5
+        },
+        "web_network_c2": {
+          "category": "web_network_c2",
+          "scenarios": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "inconclusive": 0,
+          "errors": 0,
+          "recall": 1,
+          "fpr": 0,
+          "signal_recall": 1,
+          "mean_wall_seconds": 126.29,
+          "mean_tokens": 188105
+        }
+      }
+    },
+    "no-llm": {
+      "mode": "no-llm",
+      "scenarios": 14,
+      "intrusion_total": 11,
+      "benign_total": 3,
+      "tp": 9,
+      "fp": 0,
+      "tn": 3,
+      "fn": 2,
+      "benign_exact_tn": 1,
+      "inconclusive_on_attack": 2,
+      "inconclusive_on_benign": 2,
+      "error_count": 0,
+      "precision": 1,
+      "recall": 0.8182,
+      "f1": 0.9,
+      "fpr": 0,
+      "signal_recall": 0.8182,
+      "mitre_recall": 0.5455,
+      "total_claims": 39,
+      "verified_claims": 35,
+      "total_citations": 57,
+      "verified_citations": 42,
+      "mean_citation_validity": 0.6396,
+      "weighted_citation_validity": 0.7368,
+      "verified_claim_rate": 0.8974,
+      "mean_wall_seconds": 0.71,
+      "p50_wall_seconds": 0.17,
+      "p95_wall_seconds": 3.07,
+      "total_wall_seconds": 9.98,
+      "total_tokens": 0,
+      "mean_tokens": 0,
+      "total_estimated_cost_usd": 0,
+      "mean_estimated_cost_usd": 0,
+      "socbench": {
+        "efficacy": {
+          "recall": 0.8182,
+          "precision": 1,
+          "f1": 0.9,
+          "fpr": 0,
+          "signal_recall": 0.8182,
+          "mitre_recall": 0.5455
+        },
+        "latency": {
+          "mean_wall_seconds": 0.71,
+          "p50_wall_seconds": 0.17,
+          "p95_wall_seconds": 3.07,
+          "total_wall_seconds": 9.98
+        },
+        "cost": {
+          "total_tokens": 0,
+          "mean_tokens": 0,
+          "total_estimated_cost_usd": 0,
+          "mean_estimated_cost_usd": 0,
+          "assumed_usd_per_1m_tokens": 0
+        },
+        "reliability": {
+          "mean_citation_validity": 0.6396,
+          "weighted_citation_validity": 0.7368,
+          "verified_claim_rate": 0.8974,
+          "error_count": 0,
+          "llm_errors_total": 0
+        }
+      },
+      "citation_failures": {
+        "total_unverified_citations": 15,
+        "by_verify_method": {
+          "RESULT_QUOTE_MISMATCH": 15
+        },
+        "by_verify_detail": [
+          {
+            "verify_method": "RESULT_QUOTE_MISMATCH",
+            "verify_detail": "result_quote not found verbatim in verified evidence snippet",
+            "count": 15,
+            "scenarios": [
+              "evasion-02-byovd-zam64-memdump",
+              "lolbin-03-rundll32-mshta-schtask"
+            ]
+          }
+        ]
+      },
+      "by_category": {
+        "anti_forensics_evasion": {
+          "category": "anti_forensics_evasion",
+          "scenarios": 3,
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "inconclusive": 0,
+          "errors": 0,
+          "recall": 1,
+          "fpr": 0,
+          "signal_recall": 1,
+          "mean_wall_seconds": 0.16,
+          "mean_tokens": 0
+        },
+        "benign": {
+          "category": "benign",
+          "scenarios": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "inconclusive": 2,
+          "errors": 0,
+          "recall": 0,
+          "fpr": 0,
+          "signal_recall": 0,
+          "mean_wall_seconds": 0.21,
+          "mean_tokens": 0
+        },
+        "credential_lateral": {
+          "category": "credential_lateral",
+          "scenarios": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "inconclusive": 0,
+          "errors": 0,
+          "recall": 1,
+          "fpr": 0,
+          "signal_recall": 1,
+          "mean_wall_seconds": 0.13,
+          "mean_tokens": 0
+        },
+        "lolbins_obfuscation": {
+          "category": "lolbins_obfuscation",
+          "scenarios": 4,
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "inconclusive": 1,
+          "errors": 0,
+          "recall": 0.75,
+          "fpr": 0,
+          "signal_recall": 0.75,
+          "mean_wall_seconds": 0.53,
+          "mean_tokens": 0
+        },
+        "web_network_c2": {
+          "category": "web_network_c2",
+          "scenarios": 2,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "inconclusive": 1,
+          "errors": 0,
+          "recall": 0.5,
+          "fpr": 0,
+          "signal_recall": 0.5,
+          "mean_wall_seconds": 3.26,
+          "mean_tokens": 0
+        }
+      }
+    }
+  },
+  "ablation_deltas": [
+    {
+      "mode": "delta",
+      "recall_delta": 0.1818,
+      "fpr_delta": 0,
+      "signal_recall_delta": 0.1818,
+      "mitre_recall_delta": 0.4545,
+      "citation_validity_delta": 0.01,
+      "mean_wall_seconds_delta": 76.62,
+      "p50_wall_seconds_delta": 72.88,
+      "p95_wall_seconds_delta": 158.51,
+      "total_tokens": 1100378,
+      "mean_tokens": 78598.43,
+      "total_estimated_cost_usd": 0.484167,
+      "mean_estimated_cost_usd": 0.034583
+    }
+  ],
+  "results": [
+    {
+      "scenario_id": "evasion-01-security-log-cleared",
+      "category": "anti_forensics_evasion",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1070.001"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 49.7,
+      "wall_seconds": 0.07,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 3,
+      "facts_count": 1,
+      "unverified_count": 0,
+      "rule_matches_count": 1,
+      "total_claims": 2,
+      "verified_claims": 2,
+      "total_citations": 2,
+      "verified_citations": 2,
+      "citation_validity": 1,
+      "matched_mitre": [
+        "T1070.001"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "evasion-02-byovd-zam64-memdump",
+      "category": "anti_forensics_evasion",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1068",
+        "T1003.001"
+      ],
+      "verdict": "SUSPICIOUS_ACTIVITY",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 23.5,
+      "wall_seconds": 0.17,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 6,
+      "facts_count": 1,
+      "unverified_count": 0,
+      "rule_matches_count": 3,
+      "total_claims": 3,
+      "verified_claims": 3,
+      "total_citations": 6,
+      "verified_citations": 3,
+      "citation_validity": 0.5,
+      "citation_failures": [
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-74094c34c0ec",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_BYOV_Zam64_CA_Memdump_sysmon_7_10-fact-64977162b2ea",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-74094c34c0ec",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-b3fa07d7b3ba",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-74094c34c0ec",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        }
+      ],
+      "matched_mitre": [
+        "T1003.001"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "evasion-03-timestomp-sideload-persist",
+      "category": "anti_forensics_evasion",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1070.006",
+        "T1574.002",
+        "T1547.001"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 59.8,
+      "wall_seconds": 0.23,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 18,
+      "facts_count": 2,
+      "unverified_count": 0,
+      "rule_matches_count": 2,
+      "total_claims": 6,
+      "verified_claims": 6,
+      "total_citations": 7,
+      "verified_citations": 7,
+      "citation_validity": 1,
+      "matched_mitre": [
+        "T1547.001"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "benign-01-http-browsing",
+      "category": "benign",
+      "mode": "no-llm",
+      "expected_class": "BENIGN",
+      "verdict": "BENIGN_OPERATIONS",
+      "predicted_class": "BENIGN",
+      "confidence_pct": 28.3,
+      "wall_seconds": 0.49,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 28,
+      "facts_count": 0,
+      "unverified_count": 0,
+      "rule_matches_count": 0,
+      "total_claims": 2,
+      "verified_claims": 2,
+      "total_citations": 2,
+      "verified_citations": 2,
+      "citation_validity": 1,
+      "signal_detected": false,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "benign-02-tls-chrome-google",
+      "category": "benign",
+      "mode": "no-llm",
+      "expected_class": "BENIGN",
+      "verdict": "INCONCLUSIVE_EVIDENCE_GAP",
+      "predicted_class": "INCONCLUSIVE",
+      "confidence_pct": 14.6,
+      "wall_seconds": 0.09,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 5,
+      "facts_count": 0,
+      "unverified_count": 0,
+      "rule_matches_count": 0,
+      "total_claims": 1,
+      "verified_claims": 0,
+      "citation_validity": 0,
+      "signal_detected": false,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "benign-03-ssh-normal-kex",
+      "category": "benign",
+      "mode": "no-llm",
+      "expected_class": "BENIGN",
+      "verdict": "INCONCLUSIVE_EVIDENCE_GAP",
+      "predicted_class": "INCONCLUSIVE",
+      "confidence_pct": 14.6,
+      "wall_seconds": 0.06,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 4,
+      "facts_count": 0,
+      "unverified_count": 0,
+      "rule_matches_count": 0,
+      "total_claims": 1,
+      "verified_claims": 0,
+      "citation_validity": 0,
+      "signal_detected": false,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "cred-01-meterpreter-hashdump",
+      "category": "credential_lateral",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1003"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 51.5,
+      "wall_seconds": 0.16,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 9,
+      "facts_count": 3,
+      "unverified_count": 0,
+      "rule_matches_count": 5,
+      "total_claims": 4,
+      "verified_claims": 4,
+      "total_citations": 6,
+      "verified_citations": 6,
+      "citation_validity": 1,
+      "matched_mitre": [
+        "T1003"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "lateral-01-dcom-mshta-lethalhta",
+      "category": "credential_lateral",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1021.003",
+        "T1218.005"
+      ],
+      "verdict": "SUSPICIOUS_ACTIVITY",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 29,
+      "wall_seconds": 0.09,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 3,
+      "facts_count": 1,
+      "unverified_count": 0,
+      "rule_matches_count": 1,
+      "total_claims": 2,
+      "verified_claims": 2,
+      "total_citations": 2,
+      "verified_citations": 2,
+      "citation_validity": 1,
+      "matched_mitre": [
+        "T1021.003"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "lolbin-01-renamed-regsvr32",
+      "category": "lolbins_obfuscation",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1218.010"
+      ],
+      "verdict": "SUSPICIOUS_ACTIVITY",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 23.5,
+      "wall_seconds": 0.08,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 3,
+      "facts_count": 1,
+      "unverified_count": 0,
+      "rule_matches_count": 0,
+      "total_claims": 3,
+      "verified_claims": 3,
+      "total_citations": 3,
+      "verified_citations": 3,
+      "citation_validity": 1,
+      "signal_detected": true,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "lolbin-02-wuauclt-imageload",
+      "category": "lolbins_obfuscation",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1218"
+      ],
+      "verdict": "SUSPICIOUS_ACTIVITY",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 23.5,
+      "wall_seconds": 0.09,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 4,
+      "facts_count": 1,
+      "unverified_count": 0,
+      "rule_matches_count": 1,
+      "total_claims": 3,
+      "verified_claims": 3,
+      "total_citations": 3,
+      "verified_citations": 3,
+      "citation_validity": 1,
+      "signal_detected": true,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "lolbin-03-rundll32-mshta-schtask",
+      "category": "lolbins_obfuscation",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1218.005",
+        "T1218.011",
+        "T1053.005"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 58.5,
+      "wall_seconds": 0.24,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 9,
+      "facts_count": 2,
+      "unverified_count": 0,
+      "rule_matches_count": 2,
+      "total_claims": 6,
+      "verified_claims": 6,
+      "total_citations": 22,
+      "verified_citations": 10,
+      "citation_validity": 0.4545,
+      "citation_failures": [
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-54ee0e0f8196",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-02a671775673",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-bcae63262c91",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11-fact-86f415e3f743",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-54ee0e0f8196",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11-fact-86f415e3f743",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-02a671775673",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11-fact-86f415e3f743",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-bcae63262c91",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-fcd5b4a59d01",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-54ee0e0f8196",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-fcd5b4a59d01",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-02a671775673",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-fcd5b4a59d01",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-bcae63262c91",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-d722f5e1f869",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-54ee0e0f8196",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-d722f5e1f869",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-02a671775673",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-d722f5e1f869",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-bcae63262c91",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        }
+      ],
+      "matched_mitre": [
+        "T1218.005",
+        "T1218.011"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "obfus-04-powershell-invoke-obfuscation",
+      "category": "lolbins_obfuscation",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1059.001",
+        "T1027"
+      ],
+      "verdict": "INCONCLUSIVE_EVIDENCE_GAP",
+      "predicted_class": "INCONCLUSIVE",
+      "confidence_pct": 14.6,
+      "wall_seconds": 1.7,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 133,
+      "facts_count": 0,
+      "unverified_count": 0,
+      "rule_matches_count": 0,
+      "total_claims": 1,
+      "verified_claims": 0,
+      "citation_validity": 0,
+      "signal_detected": false,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "c2-01-dns-txt-tunneling",
+      "category": "web_network_c2",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1071.004"
+      ],
+      "verdict": "INCONCLUSIVE_EVIDENCE_GAP",
+      "predicted_class": "INCONCLUSIVE",
+      "confidence_pct": 14.6,
+      "wall_seconds": 0.9,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 211,
+      "facts_count": 0,
+      "unverified_count": 0,
+      "rule_matches_count": 0,
+      "total_claims": 1,
+      "verified_claims": 0,
+      "citation_validity": 0,
+      "signal_detected": false,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "web-01-tomcat-isp-webshell",
+      "category": "web_network_c2",
+      "mode": "no-llm",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1505.003"
+      ],
+      "verdict": "SUSPICIOUS_ACTIVITY",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 36.1,
+      "wall_seconds": 5.61,
+      "total_tokens": 0,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 1,
+      "facts_count": 1,
+      "unverified_count": 0,
+      "rule_matches_count": 26,
+      "total_claims": 4,
+      "verified_claims": 4,
+      "total_citations": 4,
+      "verified_citations": 4,
+      "citation_validity": 1,
+      "signal_detected": true,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "evasion-01-security-log-cleared",
+      "category": "anti_forensics_evasion",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1070.001"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 48.2,
+      "wall_seconds": 80.53,
+      "total_tokens": 81918,
+      "tokens_by_phase": {
+        "critic": 15533,
+        "map": 20251,
+        "planner": 3550,
+        "reduce": 1724,
+        "tool": 40860
+      },
+      "estimated_cost_usd": 0.036044,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 3,
+      "facts_count": 1,
+      "unverified_count": 2,
+      "rule_matches_count": 1,
+      "total_claims": 4,
+      "verified_claims": 2,
+      "total_citations": 4,
+      "verified_citations": 2,
+      "citation_validity": 0.5,
+      "citation_failures": [
+        {
+          "claim_id": "claim-timeline-DE_1102_security_log_cleared-fact-llm-54d9c5a538",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-3e8ce1855dbb",
+          "domain": "AUTH",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_1102_security_log_cleared-fact-llm-9173c41783",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-3e8ce1855dbb",
+          "domain": "AUTH",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        }
+      ],
+      "matched_mitre": [
+        "T1070.001"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "evasion-02-byovd-zam64-memdump",
+      "category": "anti_forensics_evasion",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1068",
+        "T1003.001"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 51.5,
+      "wall_seconds": 53.23,
+      "total_tokens": 40996,
+      "tokens_by_phase": {
+        "critic": 8942,
+        "map": 6897,
+        "planner": 2815,
+        "reduce": 4051,
+        "tool": 18291
+      },
+      "estimated_cost_usd": 0.018038,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 6,
+      "facts_count": 3,
+      "unverified_count": 0,
+      "rule_matches_count": 3,
+      "total_claims": 8,
+      "verified_claims": 8,
+      "total_citations": 23,
+      "verified_citations": 20,
+      "citation_validity": 0.8696,
+      "citation_failures": [
+        {
+          "claim_id": "claim-timeline-DE_BYOV_Zam64_CA_Memdump_sysmon_7_10-fact-d5c5245f2789",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-74094c34c0ec",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_BYOV_Zam64_CA_Memdump_sysmon_7_10-fact-llm-ed553a90e4",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-74094c34c0ec",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-b3fa07d7b3ba",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-74094c34c0ec",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        }
+      ],
+      "matched_mitre": [
+        "T1003.001"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "evasion-03-timestomp-sideload-persist",
+      "category": "anti_forensics_evasion",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1070.006",
+        "T1574.002",
+        "T1547.001"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 59.1,
+      "wall_seconds": 183.86,
+      "total_tokens": 108635,
+      "tokens_by_phase": {
+        "critic": 37845,
+        "map": 14818,
+        "planner": 8342,
+        "reduce": 12768,
+        "tool": 34862
+      },
+      "estimated_cost_usd": 0.047799,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 18,
+      "facts_count": 3,
+      "unverified_count": 6,
+      "rule_matches_count": 2,
+      "total_claims": 13,
+      "verified_claims": 7,
+      "total_citations": 32,
+      "verified_citations": 18,
+      "citation_validity": 0.5625,
+      "citation_failures": [
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-0e12d22163",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-6245c70be66b",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-0e12d22163",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-51a477702303",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-0e12d22163",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-02f05844ba77",
+          "domain": "FILE",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-0e12d22163",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-4de5bebd3f14",
+          "domain": "FILE",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-0e12d22163",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-88b2a7585429",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-0e12d22163",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-74a18da84765",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-0e12d22163",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-69e87bbcf3c9",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-0e12d22163",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-326e4956d363",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-0e12d22163",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-b783db98a804",
+          "domain": "FILE",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-cedc6c3e9b",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-b9c52678d8c9",
+          "domain": "PERSISTENCE",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-1963a43617",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-605c89cbe764",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-1963a43617",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-a0e18f5769b3",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-1963a43617",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-e7e59b8a1740",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-DE_timestomp_and_dll_sideloading_and_RunPersist-fact-llm-1963a43617",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-b783db98a804",
+          "domain": "FILE",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        }
+      ],
+      "matched_mitre": [
+        "T1070.006",
+        "T1574.002",
+        "T1547.001"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "benign-01-http-browsing",
+      "category": "benign",
+      "mode": "delta",
+      "expected_class": "BENIGN",
+      "verdict": "BENIGN_OPERATIONS",
+      "predicted_class": "BENIGN",
+      "confidence_pct": 28.3,
+      "wall_seconds": 42.47,
+      "total_tokens": 111193,
+      "tokens_by_phase": {
+        "critic": 4928,
+        "map": 30685,
+        "planner": 2194,
+        "reduce": 2654,
+        "tool": 70732
+      },
+      "estimated_cost_usd": 0.048925,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 28,
+      "facts_count": 0,
+      "unverified_count": 0,
+      "rule_matches_count": 0,
+      "total_claims": 2,
+      "verified_claims": 2,
+      "total_citations": 2,
+      "verified_citations": 2,
+      "citation_validity": 1,
+      "signal_detected": false,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "benign-02-tls-chrome-google",
+      "category": "benign",
+      "mode": "delta",
+      "expected_class": "BENIGN",
+      "verdict": "INCONCLUSIVE_EVIDENCE_GAP",
+      "predicted_class": "INCONCLUSIVE",
+      "confidence_pct": 14.6,
+      "wall_seconds": 9.76,
+      "total_tokens": 24722,
+      "tokens_by_phase": {
+        "map": 6579,
+        "reduce": 1967,
+        "tool": 16176
+      },
+      "estimated_cost_usd": 0.010878,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 5,
+      "facts_count": 0,
+      "unverified_count": 0,
+      "rule_matches_count": 0,
+      "total_claims": 1,
+      "verified_claims": 0,
+      "citation_validity": 0,
+      "signal_detected": false,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "benign-03-ssh-normal-kex",
+      "category": "benign",
+      "mode": "delta",
+      "expected_class": "BENIGN",
+      "verdict": "INCONCLUSIVE_EVIDENCE_GAP",
+      "predicted_class": "INCONCLUSIVE",
+      "confidence_pct": 14.6,
+      "wall_seconds": 10.37,
+      "total_tokens": 22815,
+      "tokens_by_phase": {
+        "map": 6452,
+        "reduce": 2114,
+        "tool": 14249
+      },
+      "estimated_cost_usd": 0.010039,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 4,
+      "facts_count": 0,
+      "unverified_count": 0,
+      "rule_matches_count": 0,
+      "total_claims": 1,
+      "verified_claims": 0,
+      "citation_validity": 0,
+      "signal_detected": false,
+      "mitre_hit": false,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "cred-01-meterpreter-hashdump",
+      "category": "credential_lateral",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1003"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 51.5,
+      "wall_seconds": 5.15,
+      "total_tokens": 2142,
+      "tokens_by_phase": {
+        "reduce": 2142
+      },
+      "estimated_cost_usd": 0.000942,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 9,
+      "facts_count": 3,
+      "unverified_count": 0,
+      "rule_matches_count": 5,
+      "total_claims": 4,
+      "verified_claims": 4,
+      "total_citations": 6,
+      "verified_citations": 6,
+      "citation_validity": 1,
+      "matched_mitre": [
+        "T1003"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": true
+    },
+    {
+      "scenario_id": "lateral-01-dcom-mshta-lethalhta",
+      "category": "credential_lateral",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1021.003",
+        "T1218.005"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 56.6,
+      "wall_seconds": 149.58,
+      "total_tokens": 141697,
+      "tokens_by_phase": {
+        "critic": 27758,
+        "map": 20763,
+        "planner": 5153,
+        "reduce": 7832,
+        "tool": 80191
+      },
+      "estimated_cost_usd": 0.062347,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 3,
+      "facts_count": 3,
+      "unverified_count": 2,
+      "rule_matches_count": 1,
+      "total_claims": 8,
+      "verified_claims": 6,
+      "total_citations": 13,
+      "verified_citations": 10,
+      "citation_validity": 0.7692,
+      "citation_failures": [
+        {
+          "claim_id": "claim-timeline-LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1-fact-llm-13764f9d88",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-f8062c8964df",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1-fact-llm-85a4a45d09",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-f8062c8964df",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1-fact-llm-c2602a5703",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-f8062c8964df",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        }
+      ],
+      "matched_mitre": [
+        "T1021.003"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "lolbin-01-renamed-regsvr32",
+      "category": "lolbins_obfuscation",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1218.010"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 49.6,
+      "wall_seconds": 90.3,
+      "total_tokens": 41614,
+      "tokens_by_phase": {
+        "critic": 18199,
+        "map": 6786,
+        "planner": 4586,
+        "reduce": 2123,
+        "tool": 9920
+      },
+      "estimated_cost_usd": 0.01831,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 3,
+      "facts_count": 2,
+      "unverified_count": 1,
+      "rule_matches_count": 0,
+      "total_claims": 5,
+      "verified_claims": 4,
+      "total_citations": 8,
+      "verified_citations": 7,
+      "citation_validity": 0.875,
+      "citation_failures": [
+        {
+          "claim_id": "claim-timeline-exec_sysmon_1_lolbin_renamed_regsvr32_scrobj-fact-llm-1ad8598f49",
+          "claim_category": "timeline",
+          "claim_status": "DOWNGRADED",
+          "anchor_id": "anc-16ebb9775a31",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        }
+      ],
+      "matched_mitre": [
+        "T1218.010"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "lolbin-02-wuauclt-imageload",
+      "category": "lolbins_obfuscation",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1218"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 51.5,
+      "wall_seconds": 65.56,
+      "total_tokens": 36243,
+      "tokens_by_phase": {
+        "critic": 6664,
+        "map": 7321,
+        "planner": 4641,
+        "reduce": 6685,
+        "tool": 10932
+      },
+      "estimated_cost_usd": 0.015947,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 4,
+      "facts_count": 3,
+      "unverified_count": 0,
+      "rule_matches_count": 1,
+      "total_claims": 6,
+      "verified_claims": 6,
+      "total_citations": 14,
+      "verified_citations": 14,
+      "citation_validity": 1,
+      "matched_mitre": [
+        "T1218"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "lolbin-03-rundll32-mshta-schtask",
+      "category": "lolbins_obfuscation",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1218.005",
+        "T1218.011",
+        "T1053.005"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 58.5,
+      "wall_seconds": 19.3,
+      "total_tokens": 6107,
+      "tokens_by_phase": {
+        "reduce": 6107
+      },
+      "estimated_cost_usd": 0.002687,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 9,
+      "facts_count": 2,
+      "unverified_count": 0,
+      "rule_matches_count": 2,
+      "total_claims": 6,
+      "verified_claims": 6,
+      "total_citations": 22,
+      "verified_citations": 10,
+      "citation_validity": 0.4545,
+      "citation_failures": [
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-54ee0e0f8196",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-02a671775673",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-bcae63262c91",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11-fact-d867a34bdd9b",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-54ee0e0f8196",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11-fact-d867a34bdd9b",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-02a671775673",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11-fact-d867a34bdd9b",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-bcae63262c91",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-fcd5b4a59d01",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-54ee0e0f8196",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-fcd5b4a59d01",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-02a671775673",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-fcd5b4a59d01",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-bcae63262c91",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-d722f5e1f869",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-54ee0e0f8196",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-d722f5e1f869",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-02a671775673",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-d722f5e1f869",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-bcae63262c91",
+          "domain": "NETWORK",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        }
+      ],
+      "matched_mitre": [
+        "T1218.005",
+        "T1218.011"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": true
+    },
+    {
+      "scenario_id": "obfus-04-powershell-invoke-obfuscation",
+      "category": "lolbins_obfuscation",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1059.001",
+        "T1027"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 57.4,
+      "wall_seconds": 119.97,
+      "total_tokens": 106086,
+      "tokens_by_phase": {
+        "critic": 20586,
+        "map": 17797,
+        "planner": 4234,
+        "reduce": 2679,
+        "tool": 60790
+      },
+      "estimated_cost_usd": 0.046678,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 133,
+      "facts_count": 2,
+      "unverified_count": 1,
+      "rule_matches_count": 0,
+      "total_claims": 4,
+      "verified_claims": 3,
+      "total_citations": 30,
+      "verified_citations": 23,
+      "citation_validity": 0.7667,
+      "citation_failures": [
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-f23fc16efd46",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-7ecbcb0c0337",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-1e92228b4253",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-Powershell-Invoke-Obfuscation-encoding-menu-fact-llm-8e076df4f7",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-f23fc16efd46",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-Powershell-Invoke-Obfuscation-encoding-menu-fact-llm-8e076df4f7",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-7ecbcb0c0337",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-Powershell-Invoke-Obfuscation-encoding-menu-fact-llm-8e076df4f7",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-1e92228b4253",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-Powershell-Invoke-Obfuscation-encoding-menu-fact-llm-195731a225",
+          "claim_category": "timeline",
+          "claim_status": "UNVERIFIED",
+          "anchor_id": "anc-7ecbcb0c0337",
+          "domain": "PROCESS",
+          "artifact_kind": "evtx",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        }
+      ],
+      "matched_mitre": [
+        "T1059.001",
+        "T1027"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "c2-01-dns-txt-tunneling",
+      "category": "web_network_c2",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1071.004"
+      ],
+      "verdict": "CONFIRMED_INTRUSION",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 52.7,
+      "wall_seconds": 109.49,
+      "total_tokens": 188654,
+      "tokens_by_phase": {
+        "critic": 13527,
+        "map": 32334,
+        "planner": 4705,
+        "reduce": 2512,
+        "tool": 135576
+      },
+      "estimated_cost_usd": 0.083008,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 211,
+      "facts_count": 1,
+      "unverified_count": 1,
+      "rule_matches_count": 0,
+      "total_claims": 6,
+      "verified_claims": 5,
+      "total_citations": 81,
+      "verified_citations": 24,
+      "citation_validity": 0.2963,
+      "citation_failures": [
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-d5e5345fe0a9",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-3a0a9d48d2e0",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-5557351ff30d",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-978d365548a0",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-d1a973cbe65a",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-fd1dabe0fcfa",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-f5de6a44c867",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-020ecec7b825",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-14116c623152",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-4b2084f742b2",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-7790b75d4775",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-899eddd7f2a6",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-8b0b32025939",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-verdict",
+          "claim_category": "verdict",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-01f577d4c24d",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-02638f8fb9",
+          "claim_category": "timeline",
+          "claim_status": "UNVERIFIED",
+          "anchor_id": "anc-82ec63ec43cd",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RAW_BYTES_MISMATCH",
+          "verify_detail": "line range exceeds non-truncated file_contents line count"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-d5e5345fe0a9",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-3a0a9d48d2e0",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-5557351ff30d",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-978d365548a0",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-d1a973cbe65a",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-fd1dabe0fcfa",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-f5de6a44c867",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-020ecec7b825",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-14116c623152",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-4b2084f742b2",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-7790b75d4775",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-899eddd7f2a6",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-8b0b32025939",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-timeline-dns_txt_c2-fact-llm-06dbaffb75",
+          "claim_category": "timeline",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-01f577d4c24d",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-d5e5345fe0a9",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-3a0a9d48d2e0",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-5557351ff30d",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-978d365548a0",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-d1a973cbe65a",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-fd1dabe0fcfa",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-f5de6a44c867",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-020ecec7b825",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-14116c623152",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-4b2084f742b2",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-7790b75d4775",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-899eddd7f2a6",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-8b0b32025939",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-file_path-d3c6c3b641bb",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-01f577d4c24d",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-d5e5345fe0a9",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-3a0a9d48d2e0",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-5557351ff30d",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-978d365548a0",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-d1a973cbe65a",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-fd1dabe0fcfa",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-f5de6a44c867",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-020ecec7b825",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-14116c623152",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-4b2084f742b2",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-7790b75d4775",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-899eddd7f2a6",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-8b0b32025939",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        },
+        {
+          "claim_id": "claim-ioc-ip-92130feae60a",
+          "claim_category": "ioc",
+          "claim_status": "VERIFIED",
+          "anchor_id": "anc-01f577d4c24d",
+          "domain": "NETWORK",
+          "artifact_kind": "pcap",
+          "verify_method": "RESULT_QUOTE_MISMATCH",
+          "verify_detail": "result_quote not found verbatim in verified evidence snippet"
+        }
+      ],
+      "matched_mitre": [
+        "T1071.004"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    },
+    {
+      "scenario_id": "web-01-tomcat-isp-webshell",
+      "category": "web_network_c2",
+      "mode": "delta",
+      "expected_class": "INTRUSION",
+      "expected_mitre": [
+        "T1505.003"
+      ],
+      "verdict": "SUSPICIOUS_ACTIVITY",
+      "predicted_class": "INTRUSION",
+      "confidence_pct": 53.9,
+      "wall_seconds": 143.09,
+      "total_tokens": 187556,
+      "tokens_by_phase": {
+        "critic": 31560,
+        "map": 20364,
+        "planner": 6012,
+        "reduce": 4850,
+        "tool": 124770
+      },
+      "estimated_cost_usd": 0.082525,
+      "llm_model": "deepseek-flash",
+      "ingested_records": 1,
+      "facts_count": 6,
+      "unverified_count": 2,
+      "rule_matches_count": 26,
+      "total_claims": 21,
+      "verified_claims": 19,
+      "total_citations": 21,
+      "verified_citations": 21,
+      "citation_validity": 1,
+      "matched_mitre": [
+        "T1505.003"
+      ],
+      "signal_detected": true,
+      "mitre_hit": true,
+      "delta_resolved": false
+    }
+  ]
+}

@@ -84,32 +84,108 @@ type Scenario struct {
 	EvidencePath string
 }
 
+// CitationFailure captures one unverified citation returned inside `case_report.json`.
+type CitationFailure struct {
+	ClaimID       string `json:"claim_id"`
+	ClaimCategory string `json:"claim_category,omitempty"`
+	ClaimStatus   string `json:"claim_status,omitempty"`
+	AnchorID      string `json:"anchor_id,omitempty"`
+	Domain        string `json:"domain,omitempty"`
+	ArtifactKind  string `json:"artifact_kind,omitempty"`
+	VerifyMethod  string `json:"verify_method"`
+	VerifyDetail  string `json:"verify_detail"`
+}
+
+// CitationFailureReason aggregates unverified citations sharing a (VerifyMethod, VerifyDetail) pair.
+type CitationFailureReason struct {
+	VerifyMethod string   `json:"verify_method"`
+	VerifyDetail string   `json:"verify_detail"`
+	Count        int      `json:"count"`
+	Scenarios    []string `json:"scenarios,omitempty"`
+}
+
+// CitationFailureBreakdown summarizes unverified citation diagnostics across a mode run.
+type CitationFailureBreakdown struct {
+	TotalUnverifiedCitations int                     `json:"total_unverified_citations"`
+	ByVerifyMethod           map[string]int          `json:"by_verify_method,omitempty"`
+	ByVerifyDetail           []CitationFailureReason `json:"by_verify_detail,omitempty"`
+}
+
+// SOCBenchEfficacy groups detection accuracy and grounding efficacy metrics.
+type SOCBenchEfficacy struct {
+	Recall       float64 `json:"recall"`
+	Precision    float64 `json:"precision"`
+	F1           float64 `json:"f1"`
+	FPR          float64 `json:"fpr"`
+	SignalRecall float64 `json:"signal_recall"`
+	MITRERecall  float64 `json:"mitre_recall"`
+}
+
+// SOCBenchLatency groups wall-clock latency distribution metrics (seconds).
+type SOCBenchLatency struct {
+	MeanWallSeconds  float64 `json:"mean_wall_seconds"`
+	P50WallSeconds   float64 `json:"p50_wall_seconds"`
+	P95WallSeconds   float64 `json:"p95_wall_seconds"`
+	TotalWallSeconds float64 `json:"total_wall_seconds"`
+}
+
+// SOCBenchCost groups token consumption and estimated blended USD cost metrics.
+type SOCBenchCost struct {
+	TotalTokens           int     `json:"total_tokens"`
+	MeanTokens            float64 `json:"mean_tokens"`
+	TotalEstimatedCostUSD float64 `json:"total_estimated_cost_usd"`
+	MeanEstimatedCostUSD  float64 `json:"mean_estimated_cost_usd"`
+	AssumedUSDPer1MTokens float64 `json:"assumed_usd_per_1m_tokens"`
+}
+
+// SOCBenchReliability groups citation verification validity and execution/LLM error metrics.
+type SOCBenchReliability struct {
+	MeanCitationValidity     float64 `json:"mean_citation_validity"`
+	WeightedCitationValidity float64 `json:"weighted_citation_validity"`
+	VerifiedClaimRate        float64 `json:"verified_claim_rate"`
+	ErrorCount               int     `json:"error_count"`
+	LLMErrorsTotal           int     `json:"llm_errors_total"`
+}
+
+// SOCBenchPillars organizes metrics along the four SOCBench evaluation pillars.
+type SOCBenchPillars struct {
+	Efficacy    SOCBenchEfficacy    `json:"efficacy"`
+	Latency     SOCBenchLatency     `json:"latency"`
+	Cost        SOCBenchCost        `json:"cost"`
+	Reliability SOCBenchReliability `json:"reliability"`
+}
+
 // ScenarioResult records the measured output for one (scenario, mode) run.
 type ScenarioResult struct {
-	ScenarioID          string        `json:"scenario_id"`
-	Category            string        `json:"category"`
-	Mode                RunMode       `json:"mode"`
-	ExpectedClass       ExpectedClass `json:"expected_class"`
-	ExpectedMITRE       []string      `json:"expected_mitre,omitempty"`
-	Verdict             string        `json:"verdict"`
-	PredictedClass      string        `json:"predicted_class"` // "INTRUSION", "BENIGN", "INCONCLUSIVE", "ERROR"
-	ConfidencePct       float64       `json:"confidence_pct"`
-	WallSeconds         float64       `json:"wall_seconds"`
-	TotalTokens         int           `json:"total_tokens"`
-	TokensByPhase       map[string]int `json:"tokens_by_phase,omitempty"`
-	IngestedRecords     int           `json:"ingested_records"`
-	FactsCount          int           `json:"facts_count"`
-	UnverifiedCount     int           `json:"unverified_count"`
-	RuleMatchesCount    int           `json:"rule_matches_count"`
-	TotalClaims         int           `json:"total_claims"`
-	VerifiedClaims      int           `json:"verified_claims"`
-	CitationValidity    float64       `json:"citation_validity"`
-	MatchedMITRE        []string      `json:"matched_mitre,omitempty"`
-	SignalDetected      bool          `json:"signal_detected"`
-	MITREHit            bool          `json:"mitre_hit"`
-	DeltaResolved       *bool         `json:"delta_resolved,omitempty"`
-	LLMErrors           int           `json:"llm_errors,omitempty"`
-	Error               string        `json:"error,omitempty"`
+	ScenarioID        string            `json:"scenario_id"`
+	Category          string            `json:"category"`
+	Mode              RunMode           `json:"mode"`
+	ExpectedClass     ExpectedClass     `json:"expected_class"`
+	ExpectedMITRE     []string          `json:"expected_mitre,omitempty"`
+	Verdict           string            `json:"verdict"`
+	PredictedClass    string            `json:"predicted_class"` // "INTRUSION", "BENIGN", "INCONCLUSIVE", "ERROR"
+	ConfidencePct     float64           `json:"confidence_pct"`
+	WallSeconds       float64           `json:"wall_seconds"`
+	TotalTokens       int               `json:"total_tokens"`
+	TokensByPhase     map[string]int    `json:"tokens_by_phase,omitempty"`
+	EstimatedCostUSD  float64           `json:"estimated_cost_usd,omitempty"`
+	LLMModel          string            `json:"llm_model,omitempty"`
+	IngestedRecords   int               `json:"ingested_records"`
+	FactsCount        int               `json:"facts_count"`
+	UnverifiedCount   int               `json:"unverified_count"`
+	RuleMatchesCount  int               `json:"rule_matches_count"`
+	TotalClaims       int               `json:"total_claims"`
+	VerifiedClaims    int               `json:"verified_claims"`
+	TotalCitations    int               `json:"total_citations,omitempty"`
+	VerifiedCitations int               `json:"verified_citations,omitempty"`
+	CitationValidity  float64           `json:"citation_validity"`
+	CitationFailures  []CitationFailure `json:"citation_failures,omitempty"`
+	MatchedMITRE      []string          `json:"matched_mitre,omitempty"`
+	SignalDetected    bool              `json:"signal_detected"`
+	MITREHit          bool              `json:"mitre_hit"`
+	DeltaResolved     *bool             `json:"delta_resolved,omitempty"`
+	LLMErrors         int               `json:"llm_errors,omitempty"`
+	Error             string            `json:"error,omitempty"`
 }
 
 // CategoryMetrics summarizes detection and signal performance inside one scenario category.
@@ -129,57 +205,75 @@ type CategoryMetrics struct {
 	MeanTokens   float64 `json:"mean_tokens"`
 }
 
-// ModeSummary aggregates classification, citation, MITRE, latency, and token metrics across scenarios.
+// ModeSummary aggregates classification, citation, MITRE, latency, cost, and token metrics across scenarios.
 type ModeSummary struct {
-	Mode                 RunMode                    `json:"mode"`
-	Scenarios            int                        `json:"scenarios"`
-	IntrusionTotal       int                        `json:"intrusion_total"`
-	BenignTotal          int                        `json:"benign_total"`
-	TP                   int                        `json:"tp"`
-	FP                   int                        `json:"fp"`
-	TN                   int                        `json:"tn"`
-	FN                   int                        `json:"fn"`
-	BenignExactTN        int                        `json:"benign_exact_tn"`
-	InconclusiveOnAttack int                        `json:"inconclusive_on_attack"`
-	InconclusiveOnBenign int                        `json:"inconclusive_on_benign"`
-	ErrorCount           int                        `json:"error_count"`
-	Precision            float64                    `json:"precision"`
-	Recall               float64                    `json:"recall"`
-	F1                   float64                    `json:"f1"`
-	FPR                  float64                    `json:"fpr"`
-	SignalRecall         float64                    `json:"signal_recall"`
-	MITRERecall          float64                    `json:"mitre_recall"`
-	MeanCitationValidity float64                    `json:"mean_citation_validity"`
-	VerifiedClaimRate    float64                    `json:"verified_claim_rate"`
-	MeanWallSeconds      float64                    `json:"mean_wall_seconds"`
-	P50WallSeconds       float64                    `json:"p50_wall_seconds"`
-	TotalWallSeconds     float64                    `json:"total_wall_seconds"`
-	TotalTokens          int                        `json:"total_tokens"`
-	MeanTokens           float64                    `json:"mean_tokens"`
-	ByCategory           map[string]CategoryMetrics `json:"by_category"`
+	Mode                     RunMode                    `json:"mode"`
+	Scenarios                int                        `json:"scenarios"`
+	IntrusionTotal           int                        `json:"intrusion_total"`
+	BenignTotal              int                        `json:"benign_total"`
+	TP                       int                        `json:"tp"`
+	FP                       int                        `json:"fp"`
+	TN                       int                        `json:"tn"`
+	FN                       int                        `json:"fn"`
+	BenignExactTN            int                        `json:"benign_exact_tn"`
+	InconclusiveOnAttack     int                        `json:"inconclusive_on_attack"`
+	InconclusiveOnBenign     int                        `json:"inconclusive_on_benign"`
+	ErrorCount               int                        `json:"error_count"`
+	LLMErrorsTotal           int                        `json:"llm_errors_total,omitempty"`
+	Precision                float64                    `json:"precision"`
+	Recall                   float64                    `json:"recall"`
+	F1                       float64                    `json:"f1"`
+	FPR                      float64                    `json:"fpr"`
+	SignalRecall             float64                    `json:"signal_recall"`
+	MITRERecall              float64                    `json:"mitre_recall"`
+	TotalClaims              int                        `json:"total_claims,omitempty"`
+	VerifiedClaims           int                        `json:"verified_claims,omitempty"`
+	TotalCitations           int                        `json:"total_citations,omitempty"`
+	VerifiedCitations        int                        `json:"verified_citations,omitempty"`
+	MeanCitationValidity     float64                    `json:"mean_citation_validity"`
+	WeightedCitationValidity float64                    `json:"weighted_citation_validity"`
+	VerifiedClaimRate        float64                    `json:"verified_claim_rate"`
+	MeanWallSeconds          float64                    `json:"mean_wall_seconds"`
+	P50WallSeconds           float64                    `json:"p50_wall_seconds"`
+	P95WallSeconds           float64                    `json:"p95_wall_seconds"`
+	TotalWallSeconds         float64                    `json:"total_wall_seconds"`
+	TotalTokens              int                        `json:"total_tokens"`
+	MeanTokens               float64                    `json:"mean_tokens"`
+	TotalEstimatedCostUSD    float64                    `json:"total_estimated_cost_usd"`
+	MeanEstimatedCostUSD     float64                    `json:"mean_estimated_cost_usd"`
+	AssumedUSDPer1MTokens    float64                    `json:"assumed_usd_per_1m_tokens,omitempty"`
+	SOCBench                 SOCBenchPillars            `json:"socbench"`
+	CitationFailures         *CitationFailureBreakdown  `json:"citation_failures,omitempty"`
+	ByCategory               map[string]CategoryMetrics `json:"by_category"`
 }
 
 // AblationDelta measures one LLM mode relative to the zero-token `no-llm` baseline.
 type AblationDelta struct {
-	Mode                   RunMode `json:"mode"`
-	RecallDelta            float64 `json:"recall_delta"`
-	FPRDelta               float64 `json:"fpr_delta"`
-	SignalRecallDelta      float64 `json:"signal_recall_delta"`
-	MITRERecallDelta       float64 `json:"mitre_recall_delta"`
-	CitationValidityDelta  float64 `json:"citation_validity_delta"`
-	MeanWallSecondsDelta   float64 `json:"mean_wall_seconds_delta"`
-	TotalTokens            int     `json:"total_tokens"`
-	MeanTokens             float64 `json:"mean_tokens"`
+	Mode                  RunMode `json:"mode"`
+	RecallDelta           float64 `json:"recall_delta"`
+	FPRDelta              float64 `json:"fpr_delta"`
+	SignalRecallDelta     float64 `json:"signal_recall_delta"`
+	MITRERecallDelta      float64 `json:"mitre_recall_delta"`
+	CitationValidityDelta float64 `json:"citation_validity_delta"`
+	MeanWallSecondsDelta  float64 `json:"mean_wall_seconds_delta"`
+	P50WallSecondsDelta   float64 `json:"p50_wall_seconds_delta"`
+	P95WallSecondsDelta   float64 `json:"p95_wall_seconds_delta"`
+	TotalTokens           int     `json:"total_tokens"`
+	MeanTokens            float64 `json:"mean_tokens"`
+	TotalEstimatedCostUSD float64 `json:"total_estimated_cost_usd"`
+	MeanEstimatedCostUSD  float64 `json:"mean_estimated_cost_usd"`
 }
 
 // BenchmarkReport is the top-level artifact written to `summary.json` and `report.md`.
 type BenchmarkReport struct {
-	GeneratedAt     time.Time               `json:"generated_at"`
-	BinaryPath      string                  `json:"binary_path"`
-	ScenariosDir    string                  `json:"scenarios_dir"`
-	ScenarioCount   int                     `json:"scenario_count"`
-	Modes           []RunMode               `json:"modes"`
-	Summaries       map[RunMode]ModeSummary `json:"summaries"`
-	AblationDeltas  []AblationDelta         `json:"ablation_deltas,omitempty"`
-	Results         []ScenarioResult        `json:"results"`
+	GeneratedAt             time.Time               `json:"generated_at"`
+	BinaryPath              string                  `json:"binary_path"`
+	ScenariosDir            string                  `json:"scenarios_dir"`
+	ScenarioCount           int                     `json:"scenario_count"`
+	CostOverrideUSDPer1M    float64                 `json:"cost_override_usd_per_1m,omitempty"`
+	CostEstimateMethodology string                  `json:"cost_estimate_methodology,omitempty"`
+	Modes                   []RunMode               `json:"modes"`
+	Summaries               map[RunMode]ModeSummary `json:"summaries"`
+	AblationDeltas          []AblationDelta         `json:"ablation_deltas,omitempty"`
+	Results                 []ScenarioResult        `json:"results"`
 }

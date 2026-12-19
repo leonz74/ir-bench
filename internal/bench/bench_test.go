@@ -143,6 +143,159 @@ func TestSummarizeModeAndAblationDeltas(t *testing.T) {
 	if !strings.Contains(md, "IR-Bench Ablation Report") || !strings.Contains(md, "+50.0 pp") {
 		t.Fatalf("unexpected markdown report:\n%s", md)
 	}
+	if !strings.Contains(md, "SOCBench 4-Pillar Summary") || !strings.Contains(md, "P95 Wall") {
+		t.Fatalf("expected SOCBench 4-pillar table with P95 Wall:\n%s", md)
+	}
+	if strings.Contains(md, "%!") {
+		t.Fatalf("markdown report contains fmt error:\n%s", md)
+	}
+}
+
+func TestSOCBenchMetrics_P95CostAndCitationDiagnostics(t *testing.T) {
+	if got := percentileFloat64([]float64{10, 20, 30, 40, 50}, 0.50); got != 30 {
+		t.Fatalf("p50 mismatch: got %.2f want 30", got)
+	}
+	if got := percentileFloat64([]float64{1, 2, 3, 4, 5, 6, 7, 8, 9, 100}, 0.95); got < 50 || got > 60 {
+		t.Fatalf("expected interpolated p95 in (50,60), got %.2f", got)
+	}
+	if usd, rate := EstimateBlendedCostUSD(ModeNoLLM, 10000, "deepseek-chat", 0); usd != 0 || rate != 0 {
+		t.Fatalf("no-llm cost must be 0, got usd=%v rate=%v", usd, rate)
+	}
+	if usd, rate := EstimateBlendedCostUSD(ModeDelta, 1_000_000, "deepseek-chat", 0); usd != 0.44 || rate != 0.44 {
+		t.Fatalf("deepseek-chat blended cost mismatch: usd=%v rate=%v", usd, rate)
+	}
+	if usd, rate := EstimateBlendedCostUSD(ModeLocalSmall, 500_000, "ollama/qwen2.5", 0); usd != 0 || rate != 0 {
+		t.Fatalf("local ollama cost must be 0, got usd=%v rate=%v", usd, rate)
+	}
+	if usd, rate := EstimateBlendedCostUSD(ModeDelta, 1_000_000, "custom-model", 1.25); usd != 1.25 || rate != 1.25 {
+		t.Fatalf("cost override mismatch: usd=%v rate=%v", usd, rate)
+	}
+
+	results := []ScenarioResult{
+		{
+			ScenarioID: "s1", Category: "cat", Mode: ModeDelta, ExpectedClass: ClassIntrusion,
+			Verdict: "CONFIRMED_INTRUSION", PredictedClass: "INTRUSION",
+			WallSeconds: 2.0, TotalTokens: 100_000, LLMModel: "deepseek-chat",
+			TotalClaims: 2, VerifiedClaims: 1, TotalCitations: 4, VerifiedCitations: 2, CitationValidity: 0.5,
+			CitationFailures: []CitationFailure{
+				{ClaimID: "c1", VerifyMethod: "RESULT_QUOTE_MISMATCH", VerifyDetail: "quote not found in slice"},
+				{ClaimID: "c2", VerifyMethod: "RESULT_QUOTE_MISMATCH", VerifyDetail: "quote not found in slice"},
+			},
+		},
+		{
+			ScenarioID: "s2", Category: "cat", Mode: ModeDelta, ExpectedClass: ClassIntrusion,
+			Verdict: "CONFIRMED_INTRUSION", PredictedClass: "INTRUSION",
+			WallSeconds: 100.0, TotalTokens: 200_000, LLMModel: "deepseek-chat",
+			TotalClaims: 2, VerifiedClaims: 2, TotalCitations: 2, VerifiedCitations: 1, CitationValidity: 0.5,
+			CitationFailures: []CitationFailure{
+				{ClaimID: "c3", VerifyMethod: "MISSING_ANCHOR", VerifyDetail: "anchor missing"},
+				{ClaimID: "c4", VerifyMethod: "RESULT_QUOTE_MISMATCH", VerifyDetail: "quote not found in slice"},
+			},
+		},
+	}
+
+	sum := SummarizeModeWithCost(ModeDelta, results, 0)
+	if sum.P50WallSeconds != 51.0 || sum.P95WallSeconds <= 90.0 {
+		t.Fatalf("unexpected latency percentiles: p50=%.2f p95=%.2f", sum.P50WallSeconds, sum.P95WallSeconds)
+	}
+	if sum.WeightedCitationValidity != 0.5 || sum.TotalCitations != 6 || sum.VerifiedCitations != 3 {
+		t.Fatalf("unexpected weighted citation validity: %+v", sum)
+	}
+	if sum.TotalEstimatedCostUSD != round6(0.30*0.44) || sum.SOCBench.Cost.TotalEstimatedCostUSD != sum.TotalEstimatedCostUSD {
+		t.Fatalf("unexpected cost estimate: %+v", sum.SOCBench.Cost)
+	}
+	if sum.CitationFailures == nil || sum.CitationFailures.TotalUnverifiedCitations != 4 {
+		t.Fatalf("unexpected citation failure breakdown: %+v", sum.CitationFailures)
+	}
+	if sum.CitationFailures.ByVerifyDetail[0].VerifyMethod != "RESULT_QUOTE_MISMATCH" || sum.CitationFailures.ByVerifyDetail[0].Count != 3 {
+		t.Fatalf("expected RESULT_QUOTE_MISMATCH ranked first with count 3, got %+v", sum.CitationFailures.ByVerifyDetail)
+	}
+	if len(sum.CitationFailures.ByVerifyDetail[0].Scenarios) != 2 {
+		t.Fatalf("expected 2 affected scenarios, got %+v", sum.CitationFailures.ByVerifyDetail[0].Scenarios)
+	}
+}
+
+func TestDiffReports_AndBackfillV01(t *testing.T) {
+	tmp := t.TempDir()
+	// Simulate a v0.1-style summary JSON missing P95, Cost, and SOCBench fields.
+	baseRaw := `{
+  "generated_at": "2026-12-18T17:34:47Z",
+  "binary_path": "ir-workbench",
+  "scenarios_dir": "scenarios",
+  "scenario_count": 2,
+  "modes": ["delta"],
+  "summaries": {
+    "delta": {
+      "mode": "delta", "scenarios": 2, "intrusion_total": 1, "benign_total": 1,
+      "tp": 1, "fp": 1, "tn": 0, "fn": 0, "precision": 0.5, "recall": 1.0, "f1": 0.6667, "fpr": 1.0,
+      "signal_recall": 1.0, "mitre_recall": 1.0, "mean_citation_validity": 0.6, "verified_claim_rate": 0.7,
+      "mean_wall_seconds": 80.0, "p50_wall_seconds": 80.0, "total_wall_seconds": 160.0,
+      "total_tokens": 100000, "mean_tokens": 50000.0
+    }
+  },
+  "results": [
+    {"scenario_id": "a1", "category": "c", "mode": "delta", "expected_class": "INTRUSION", "verdict": "CONFIRMED_INTRUSION", "predicted_class": "INTRUSION", "wall_seconds": 100.0, "total_tokens": 60000, "citation_validity": 0.6, "total_claims": 2, "verified_claims": 1},
+    {"scenario_id": "b1", "category": "c", "mode": "delta", "expected_class": "BENIGN", "verdict": "SUSPICIOUS_ACTIVITY", "predicted_class": "INTRUSION", "wall_seconds": 60.0, "total_tokens": 40000, "citation_validity": 0.6, "total_claims": 2, "verified_claims": 1}
+  ]
+}`
+	basePath := filepath.Join(tmp, "v01.json")
+	if err := os.WriteFile(basePath, []byte(baseRaw), 0o644); err != nil {
+		t.Fatalf("write base: %v", err)
+	}
+	baseRep, err := LoadBenchmarkReport(basePath)
+	if err != nil {
+		t.Fatalf("LoadBenchmarkReport: %v", err)
+	}
+	if baseRep.Summaries[ModeDelta].P95WallSeconds <= 90 || baseRep.Summaries[ModeDelta].TotalEstimatedCostUSD <= 0 {
+		t.Fatalf("expected v0.1 backfill for P95 and cost, got %+v", baseRep.Summaries[ModeDelta])
+	}
+
+	candResults := []ScenarioResult{
+		{
+			ScenarioID: "a1", Category: "c", Mode: ModeDelta, ExpectedClass: ClassIntrusion,
+			Verdict: "CONFIRMED_INTRUSION", PredictedClass: "INTRUSION",
+			WallSeconds: 20.0, TotalTokens: 15000, LLMModel: "deepseek-chat",
+			TotalClaims: 2, VerifiedClaims: 2, TotalCitations: 4, VerifiedCitations: 4, CitationValidity: 1.0,
+		},
+		{
+			ScenarioID: "b1", Category: "c", Mode: ModeDelta, ExpectedClass: ClassBenign,
+			Verdict: "BENIGN_OPERATIONS", PredictedClass: "BENIGN",
+			WallSeconds: 10.0, TotalTokens: 5000, LLMModel: "deepseek-chat",
+			TotalClaims: 2, VerifiedClaims: 2, TotalCitations: 2, VerifiedCitations: 2, CitationValidity: 1.0,
+		},
+	}
+	candRep := BenchmarkReport{
+		ScenarioCount: 2,
+		Modes:         []RunMode{ModeDelta},
+		Summaries:     map[RunMode]ModeSummary{ModeDelta: SummarizeModeWithCost(ModeDelta, candResults, 0)},
+		Results:       candResults,
+	}
+
+	diff := DiffReports(baseRep, candRep, "v0.1", "v0.2")
+	if diff.HasRegression {
+		t.Fatalf("expected no regression, got %+v", diff.ModeDiffs)
+	}
+	md := diff.ModeDiffs[0]
+	if md.FPRDelta != -1.0 || md.MeanWallSpeedup != 5.33 || md.TokenReductionFactor != 5.0 {
+		t.Fatalf("unexpected mode diff: %+v", md)
+	}
+	rendered := RenderDiffMarkdown(diff)
+	if strings.Contains(rendered, "%!") || !strings.Contains(rendered, "PASS") || !strings.Contains(rendered, "5.33x") || !strings.Contains(rendered, "5.00x") {
+		t.Fatalf("unexpected rendered diff:\n%s", rendered)
+	}
+
+	// Verify regression flag trips when FPR rises.
+	regCand := candRep
+	regResults := append([]ScenarioResult(nil), candResults...)
+	regResults[1].Verdict = "SUSPICIOUS_ACTIVITY"
+	regResults[1].PredictedClass = "INTRUSION"
+	regCand.Results = regResults
+	regCand.Summaries = map[RunMode]ModeSummary{ModeDelta: SummarizeModeWithCost(ModeDelta, regResults, 0)}
+	regBase := candRep
+	regDiff := DiffReports(regBase, regCand, "good", "bad")
+	if !regDiff.HasRegression {
+		t.Fatalf("expected regression flag on FPR jump")
+	}
 }
 
 func TestRunBenchmark_BlackBoxSubprocess(t *testing.T) {
@@ -210,8 +363,17 @@ cat > "$OUT/case_report.json" <<EOF
   "ingestion_counts": {"total": 12},
   "hypothesis": {"verdict": "CONFIRMED_INTRUSION", "confidence": 0.885},
   "chronological_facts": [{"mitre_tech_id": "T1218.010"}],
-  "claim_verification": {"total_claims": 3, "verified_claims": 3, "citation_validity_rate": 1.0},
-  "llm_diagnostics": {"total_tokens": $TOKENS}
+  "claims": [
+    {
+      "claim_id": "clm-1", "category": "timeline", "status": "DOWNGRADED",
+      "citations": [
+        {"anchor_id": "anc-1", "domain": "process", "artifact_kind": "evtx", "verified": true, "verify_method": "ANCHOR_DIGEST_MATCHED", "verify_detail": "ok"},
+        {"anchor_id": "anc-2", "domain": "process", "artifact_kind": "evtx", "verified": false, "verify_method": "RESULT_QUOTE_MISMATCH", "verify_detail": "quote absent from slice"}
+      ]
+    }
+  ],
+  "claim_verification": {"total_claims": 3, "verified_claims": 2, "total_citations": 2, "verified_citations": 1, "citation_validity_rate": 0.5},
+  "llm_diagnostics": {"model": "deepseek-chat", "total_tokens": $TOKENS}
 }
 EOF
 `
@@ -233,6 +395,12 @@ EOF
 	}
 	if rep.Summaries[ModeNoLLM].Recall != 1.0 || rep.Summaries[ModeDelta].TotalTokens != 2468 {
 		t.Fatalf("unexpected blackbox summaries: noLLM=%+v delta=%+v", rep.Summaries[ModeNoLLM], rep.Summaries[ModeDelta])
+	}
+	if rep.Summaries[ModeDelta].CitationFailures == nil || rep.Summaries[ModeDelta].CitationFailures.TotalUnverifiedCitations != 2 {
+		t.Fatalf("expected 2 unverified citations parsed from claims, got %+v", rep.Summaries[ModeDelta].CitationFailures)
+	}
+	if rep.Summaries[ModeDelta].TotalEstimatedCostUSD <= 0 {
+		t.Fatalf("expected positive cost estimate for deepseek-chat run, got %+v", rep.Summaries[ModeDelta])
 	}
 	if len(rep.Results) != 4 || rep.Results[0].ScenarioID != "atk-01-mock" || rep.Results[1].ScenarioID != "atk-02-mock" {
 		t.Fatalf("expected deterministic scenario ordering under concurrency, got %+v", rep.Results)

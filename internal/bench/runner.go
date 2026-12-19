@@ -17,14 +17,15 @@ import (
 
 // RunConfig configures a black-box `ir-bench` evaluation sweep.
 type RunConfig struct {
-	BinaryPath   string
-	ScenariosDir string
-	Modes        []RunMode
-	Filter       string
-	OutDir       string
-	Timeout      time.Duration
-	Concurrency  int
-	ProgressOut  io.Writer
+	BinaryPath           string
+	ScenariosDir         string
+	Modes                []RunMode
+	Filter               string
+	OutDir               string
+	Timeout              time.Duration
+	Concurrency          int
+	CostOverrideUSDPer1M float64
+	ProgressOut          io.Writer
 }
 
 // RunBenchmark executes every selected scenario across every mode using a black-box CLI subprocess.
@@ -77,11 +78,14 @@ func RunBenchmark(ctx context.Context, cfg RunConfig) (BenchmarkReport, error) {
 				defer func() { <-sem }()
 
 				res := runSingleScenario(ctx, absBin, tmpRoot, s, mode, cfg.Timeout)
+				if cfg.CostOverrideUSDPer1M > 0 && res.TotalTokens > 0 {
+					res.EstimatedCostUSD, _ = EstimateBlendedCostUSD(mode, res.TotalTokens, res.LLMModel, cfg.CostOverrideUSDPer1M)
+				}
 				modeResults[i] = res
 				if cfg.ProgressOut != nil {
 					logMu.Lock()
-					fmt.Fprintf(cfg.ProgressOut, "[%s %d/%d] %s (%s) ... verdict=%s facts=%d tokens=%d wall=%.2fs\n",
-						mode, i+1, len(scenarios), s.Meta.ID, s.Meta.Format, res.Verdict, res.FactsCount, res.TotalTokens, res.WallSeconds)
+					fmt.Fprintf(cfg.ProgressOut, "[%s %d/%d] %s (%s) ... verdict=%s facts=%d cites=%.1f%% tokens=%d cost=$%.4f wall=%.2fs\n",
+						mode, i+1, len(scenarios), s.Meta.ID, s.Meta.Format, res.Verdict, res.FactsCount, res.CitationValidity*100, res.TotalTokens, res.EstimatedCostUSD, res.WallSeconds)
 					logMu.Unlock()
 				}
 			}(idx, sc)
@@ -92,18 +96,20 @@ func RunBenchmark(ctx context.Context, cfg RunConfig) (BenchmarkReport, error) {
 
 	summaries := make(map[RunMode]ModeSummary, len(cfg.Modes))
 	for _, m := range cfg.Modes {
-		summaries[m] = SummarizeMode(m, results)
+		summaries[m] = SummarizeModeWithCost(m, results, cfg.CostOverrideUSDPer1M)
 	}
 
 	report := BenchmarkReport{
-		GeneratedAt:    time.Now().UTC(),
-		BinaryPath:     filepath.Base(absBin),
-		ScenariosDir:   filepath.Base(filepath.Clean(cfg.ScenariosDir)),
-		ScenarioCount:  len(scenarios),
-		Modes:          append([]RunMode(nil), cfg.Modes...),
-		Summaries:      summaries,
-		AblationDeltas: BuildAblationDeltas(cfg.Modes, summaries),
-		Results:        results,
+		GeneratedAt:             time.Now().UTC(),
+		BinaryPath:              filepath.Base(absBin),
+		ScenariosDir:            filepath.Base(filepath.Clean(cfg.ScenariosDir)),
+		ScenarioCount:           len(scenarios),
+		CostOverrideUSDPer1M:    cfg.CostOverrideUSDPer1M,
+		CostEstimateMethodology: CostEstimateMethodology,
+		Modes:                   append([]RunMode(nil), cfg.Modes...),
+		Summaries:               summaries,
+		AblationDeltas:          BuildAblationDeltas(cfg.Modes, summaries),
+		Results:                 results,
 	}
 
 	if err := WriteReport(cfg.OutDir, report); err != nil {
