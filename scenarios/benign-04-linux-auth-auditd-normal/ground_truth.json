@@ -1,0 +1,8 @@
+{
+  "scenario_id": "benign-04-linux-auth-auditd-normal",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "30d5838a9ee46e1a8e71935c4db21ec948f299eb33744ea6d0fdff9839af92c2",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/logtriage-cyber/security-log-samples/blob/ba094e84e3d0c5d7c66b3431baf3de98db529727/samples/auditd/benign/auditd_normal.log"
+}

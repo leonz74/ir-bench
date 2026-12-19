@@ -1,0 +1,12 @@
+{
+  "id": "benign-06-aws-cloudtrail-normal",
+  "title": "Benign AWS CloudTrail Routine S3 & IAM Read Operations",
+  "category": "benign",
+  "evidence_file": "cloudtrail_normal_operations.json",
+  "format": "aws_cloudtrail",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "logtriage-cyber/security-log-samples",
+  "upstream_commit": "ba094e84e3d0c5d7c66b3431baf3de98db529727",
+  "upstream_path": "samples/cloudtrail/benign/cloudtrail_normal_operations.json",
+  "upstream_license": "CC-BY-4.0"
+}

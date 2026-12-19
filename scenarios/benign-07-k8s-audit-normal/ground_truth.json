@@ -1,0 +1,8 @@
+{
+  "scenario_id": "benign-07-k8s-audit-normal",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "4c0db70b59c1ade262b0aad3a8a55c6bb8718d7f90e3d577ca2dbf44a9156c79",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/logtriage-cyber/security-log-samples/blob/ba094e84e3d0c5d7c66b3431baf3de98db529727/samples/k8s-audit/benign/k8s_normal_operations.json"
+}

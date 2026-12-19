@@ -1,0 +1,10 @@
+{
+  "scenario_id": "cloud-01-cloudtrail-stop-logging",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1562.008"
+  ],
+  "evidence_sha256": "d5e6f187918ca7f668249c33e86a2dba91f37777bdb6195600512caa428d012b",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1562.008/stop_delete_cloudtrail/aws_cloudtrail_events.json"
+}

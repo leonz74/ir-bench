@@ -9,17 +9,18 @@ An independent, black-box, reproducible incident-response evaluation harness and
 3. **Immutable provenance & SHA-256 locks**: Every scenario embeds its upstream repository, pinned commit SHA, license, MITRE ATT&CK technique tags, and exact evidence SHA-256 checksum. Raw third-party dataset files (some upstream-licensed under GPL) are fetched locally on demand by `./scripts/fetch_datasets.sh` rather than checked into this Apache-2.0 repository.
 4. **Black-box execution**: The runner invokes a compiled `ir-workbench` binary (`ir-workbench investigate`) in isolated temporary directories and scores the resulting `case_report.json` across ablation modes (`no-llm`, `delta`, `full`, `local-small`).
 
-## Suite Coverage (`v0.1`, 14 Pinned Public Scenarios)
+## Suite Coverage (`v0.2`, 30 Pinned Scenarios: 20 `INTRUSION`, 10 `BENIGN`)
 
 | Category | Count | Class | Sources (Pinned Commits) | Focus |
 | :--- | ---: | :--- | :--- | :--- |
-| `benign` | 3 | `BENIGN` | `zeek/zeek` (`7077faf`) HTTP/TLS/SSH PCAPs | False-positive rate (FPR) on normal traffic |
+| `benign` | 10 | `BENIGN` | `zeek/zeek` (`7077faf`), `logtriage-cyber` (`ba094e8`), `DNS-Tunnel-Datasets` (`e3dccb8`), `modelcontextprotocol/servers` (`27190e1`) | False-positive rate (FPR) on normal HTTP/TLS/SSH/DNS PCAPs, Linux sysadmin/API noise, CloudTrail, K8s Audit, and clean MCP dev workspaces |
 | `lolbins_obfuscation` | 4 | `INTRUSION` | `EVTX-ATTACK-SAMPLES` (`4ceed2f`), `hayabusa-sample-evtx` (`0845333`) | Renamed LOLBins (`regsvr32`, `wuauclt`, `rundll32`/`mshta`) & Invoke-Obfuscation PowerShell |
 | `anti_forensics_evasion` | 3 | `INTRUSION` | `EVTX-ATTACK-SAMPLES`, `hayabusa-sample-evtx` | Security log clear (EID 1102), BYOVD `Zam64` memory dump, timestomp + DLL sideloading |
 | `credential_lateral` | 2 | `INTRUSION` | `EVTX-ATTACK-SAMPLES` | Meterpreter LSASS/SAM hashdump, DCOM `LethalHTA` lateral movement |
-| `web_network_c2` | 2 | `INTRUSION` | `EVTX-ATTACK-SAMPLES` | Tomcat ISP webshell HTTP access log, DNS TXT covert C2 PCAP |
-
-*Planned for `v0.2` (alongside human lab runs)*: multi-stage Linux SSH/webshell UAC bundles, enterprise Linux sysadmin noise (cron/Ansible), and AI coding agent / MCP server compromise captures.
+| `linux_host_auditd` | 2 | `INTRUSION` | `splunk/attack_data` (`5950536`), `logtriage-cyber` (`ba094e8`) | Linux `php2shell` Apache+auditd RCE, SSH brute-force across `auditd` & `auth.log` |
+| `cloud_k8s_audit` | 3 | `INTRUSION` | `splunk/attack_data` (`5950536`), `logtriage-cyber` (`ba094e8`) | AWS CloudTrail `StopLogging`, K8s Audit secret exfil + exec, K8s privileged pod creation |
+| `web_network_c2` | 4 | `INTRUSION` | `EVTX-ATTACK-SAMPLES`, `elastic/examples` (`6d86454`), `OISF/suricata-verify` (`3b00161`) | Tomcat ISP webshell HTTP log, DNS TXT C2 PCAP, `iodine` DNS tunneling PCAP, TLSv1 malicious C2 PCAP |
+| `ai_agent_mcp` | 2 | `INTRUSION` | `logtriage-cyber` (`ba094e8`), `human_lab_execution` | HTTP User-Agent prompt injection & rogue `.cursor/mcp.json` + `AGENTS.md` injection + `mcp_tool_calls.jsonl` hijack |
 
 ## Quickstart
 

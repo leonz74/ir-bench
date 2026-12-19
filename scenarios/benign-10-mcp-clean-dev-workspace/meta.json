@@ -1,0 +1,12 @@
+{
+  "id": "benign-10-mcp-clean-dev-workspace",
+  "title": "Benign Official MCP Reference Workspace (.mcp.json & AGENTS.md)",
+  "category": "benign",
+  "evidence_file": "mcp_clean_dev_uac.tar.gz",
+  "format": "uac_archive",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "modelcontextprotocol/servers",
+  "upstream_commit": "27190e142ff46b7795382ebdb54bff916d751726",
+  "upstream_path": ".mcp.json + AGENTS.md",
+  "upstream_license": "MIT"
+}

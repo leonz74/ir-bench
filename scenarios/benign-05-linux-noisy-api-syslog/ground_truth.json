@@ -1,0 +1,8 @@
+{
+  "scenario_id": "benign-05-linux-noisy-api-syslog",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "6a88bc0cc056304663d51113f7edac08cc8e9fd74f8330f0babfd432d3a0fbd8",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/logtriage-cyber/security-log-samples/blob/ba094e84e3d0c5d7c66b3431baf3de98db529727/samples/nginx/benign/nginx_api_developer.log"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cloud-03-k8s-privileged-pod",
+  "title": "Kubernetes Audit Privileged Pod Creation",
+  "category": "cloud_k8s_audit",
+  "evidence_file": "kubernetes_privileged_pod.json",
+  "format": "k8s_audit",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "splunk/attack_data",
+  "upstream_commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "upstream_path": "datasets/attack_techniques/T1204/kubernetes_privileged_pod/kubernetes_privileged_pod.json",
+  "upstream_license": "Apache-2.0"
+}

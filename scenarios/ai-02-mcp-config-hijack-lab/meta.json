@@ -1,0 +1,12 @@
+{
+  "id": "ai-02-mcp-config-hijack-lab",
+  "title": "Human Lab: Rogue MCP Server Config, Indirect AGENTS.md Prompt Injection & Tool Exec",
+  "category": "ai_agent_mcp",
+  "evidence_file": "ai_mcp_hijack_uac.tar.gz",
+  "format": "uac_archive",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "lab-v0.2",
+  "upstream_path": "scenarios/ai-02-mcp-config-hijack-lab/lab_capture",
+  "upstream_license": "Apache-2.0"
+}

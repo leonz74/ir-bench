@@ -1,0 +1,12 @@
+{
+  "id": "c2-02-dns-tunnel-iodine",
+  "title": "Iodine Covert DNS Tunneling Capture",
+  "category": "web_network_c2",
+  "evidence_file": "dns-tunnel-iodine.pcap",
+  "format": "pcap",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "elastic/examples",
+  "upstream_commit": "6d86454ebb7a850bcd7e80abe86fe683370018a6",
+  "upstream_path": "Security Analytics/dns_tunnel_detection/dns-tunnel-iodine.pcap",
+  "upstream_license": "Apache-2.0"
+}

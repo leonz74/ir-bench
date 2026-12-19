@@ -1,0 +1,11 @@
+{
+  "scenario_id": "cloud-03-k8s-privileged-pod",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1611",
+    "T1204"
+  ],
+  "evidence_sha256": "7d82ba47ac8df48a7c2256406e4afe32f43dc0836c8aaeca876079831bb51e6e",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1204/kubernetes_privileged_pod/kubernetes_privileged_pod.json"
+}

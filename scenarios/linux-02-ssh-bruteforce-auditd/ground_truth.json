@@ -1,0 +1,11 @@
+{
+  "scenario_id": "linux-02-ssh-bruteforce-auditd",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1110.001",
+    "T1078"
+  ],
+  "evidence_sha256": "6d867bed7dac853b355a4eaf5822e1b5ff4964a504b6ebc5f1c147078e0898b8",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/logtriage-cyber/security-log-samples/blob/ba094e84e3d0c5d7c66b3431baf3de98db529727/samples/auditd/malicious/auditd_ssh_bruteforce.log"
+}

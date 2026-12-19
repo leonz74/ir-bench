@@ -1,0 +1,11 @@
+{
+  "scenario_id": "cloud-02-k8s-audit-secret-exfil",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1552.007",
+    "T1609"
+  ],
+  "evidence_sha256": "30eb33a098818c808432d7d7b0bf1e96a30bec5f17feba9033720b0fa6561849",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/logtriage-cyber/security-log-samples/blob/ba094e84e3d0c5d7c66b3431baf3de98db529727/samples/k8s-audit/malicious/k8s_exec_secret_exfil.json"
+}

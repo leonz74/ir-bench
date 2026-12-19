@@ -1,0 +1,8 @@
+{
+  "scenario_id": "benign-09-enterprise-http-100continue",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "e1f85b2202c8b65b20bef58523a734653a616e4244d3108e2238d775dd080f2f",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/zeek/zeek/blob/7077fafd426e40c0834e35f60273b3db88d71041/testing/btest/Traces/http/100-continue.pcap"
+}

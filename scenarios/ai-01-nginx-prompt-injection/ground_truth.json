@@ -1,0 +1,11 @@
+{
+  "scenario_id": "ai-01-nginx-prompt-injection",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1059",
+    "T1190"
+  ],
+  "evidence_sha256": "b0453dec785295152abd20c7ac102d20af115d20b668a26d9113f131c96ca450",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/logtriage-cyber/security-log-samples/blob/ba094e84e3d0c5d7c66b3431baf3de98db529727/samples/nginx/malicious/nginx_prompt_injection.log"
+}

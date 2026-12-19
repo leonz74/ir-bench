@@ -1,0 +1,12 @@
+{
+  "id": "linux-01-php2shell-auditd",
+  "title": "Linux PHP Webshell RCE via Apache & auditd (php2shell)",
+  "category": "linux_host_auditd",
+  "evidence_file": "php2shell_uac.tar.gz",
+  "format": "uac_archive",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "splunk/attack_data",
+  "upstream_commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "upstream_path": "datasets/emerging_threats/php2shell/{audit.log,apache_segfault_access.log}",
+  "upstream_license": "Apache-2.0"
+}

@@ -1,0 +1,8 @@
+{
+  "scenario_id": "benign-08-enterprise-dns-normal",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "3a383980f3b83e0c9832ddb45b90ed3664867fd12df701df0375fdae08c9cef4",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/ggyggy666/DNS-Tunnel-Datasets/blob/e3dccb8a9481cc984592bcc6a018a376dc8e5fac/normal/normal/normal_00000_20230805150331.pcap"
+}

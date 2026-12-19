@@ -1,0 +1,12 @@
+{
+  "id": "benign-09-enterprise-http-100continue",
+  "title": "Benign HTTP 100-Continue Client/Server Trace",
+  "category": "benign",
+  "evidence_file": "http-100-continue.pcap",
+  "format": "pcap",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "zeek/zeek",
+  "upstream_commit": "7077fafd426e40c0834e35f60273b3db88d71041",
+  "upstream_path": "testing/btest/Traces/http/100-continue.pcap",
+  "upstream_license": "BSD-3-Clause"
+}

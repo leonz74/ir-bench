@@ -1,0 +1,12 @@
+{
+  "id": "benign-05-linux-noisy-api-syslog",
+  "title": "Benign Noisy Linux API Developer Nginx, Syslog & auth.log",
+  "category": "benign",
+  "evidence_file": "linux_noisy_api_uac.tar.gz",
+  "format": "uac_archive",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "logtriage-cyber/security-log-samples",
+  "upstream_commit": "ba094e84e3d0c5d7c66b3431baf3de98db529727",
+  "upstream_path": "samples/{nginx/benign/nginx_api_developer.log,syslog/benign/syslog_normal.log,auth-log/benign/authlog_normal.log}",
+  "upstream_license": "CC-BY-4.0"
+}

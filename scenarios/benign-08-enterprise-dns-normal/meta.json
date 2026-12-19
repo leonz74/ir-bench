@@ -1,0 +1,12 @@
+{
+  "id": "benign-08-enterprise-dns-normal",
+  "title": "Benign Enterprise DNS Traffic (Cloudflare Top-1M Baseline)",
+  "category": "benign",
+  "evidence_file": "normal_dns_cloudflare1m.pcap",
+  "format": "pcap",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "ggyggy666/DNS-Tunnel-Datasets",
+  "upstream_commit": "e3dccb8a9481cc984592bcc6a018a376dc8e5fac",
+  "upstream_path": "normal/normal/normal_00000_20230805150331.pcap",
+  "upstream_license": "Academic-Research"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "c2-03-tls-malicious-c2",
+  "title": "TLSv1 Extracted Malicious C2 Session Capture",
+  "category": "web_network_c2",
+  "evidence_file": "TLSv1-Extracted-MaliciousC2.pcap",
+  "format": "pcap",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "OISF/suricata-verify",
+  "upstream_commit": "3b001617d3e4fded15fb99b8b9d94609d0d795f7",
+  "upstream_path": "tests/bug-5713-01/TLSv1-Extracted-MaliciousC2.pcap",
+  "upstream_license": "GPL-2.0"
+}

@@ -1,0 +1,11 @@
+{
+  "scenario_id": "linux-01-php2shell-auditd",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1505.003",
+    "T1059.004"
+  ],
+  "evidence_sha256": "ea9a3469f3a2e1a003fbd10a16ec523c5e764b92088f5964c2eb5f9497dc5f0b",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/splunk/attack_data/tree/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/emerging_threats/php2shell"
+}

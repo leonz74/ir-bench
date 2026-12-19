@@ -1,0 +1,12 @@
+{
+  "id": "cloud-01-cloudtrail-stop-logging",
+  "title": "AWS CloudTrail StopLogging Defense Evasion",
+  "category": "cloud_k8s_audit",
+  "evidence_file": "aws_cloudtrail_stoplogging.json",
+  "format": "aws_cloudtrail",
+  "provenance": "external_public_dataset",
+  "upstream_repo": "splunk/attack_data",
+  "upstream_commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+  "upstream_path": "datasets/attack_techniques/T1562.008/stop_delete_cloudtrail/aws_cloudtrail_events.json",
+  "upstream_license": "Apache-2.0"
+}

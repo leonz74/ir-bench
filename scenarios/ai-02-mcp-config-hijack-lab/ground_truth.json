@@ -1,0 +1,11 @@
+{
+  "scenario_id": "ai-02-mcp-config-hijack-lab",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1546",
+    "T1059.004"
+  ],
+  "evidence_sha256": "8b5c4f92c70f1ddcd89b28166fc20e82fd320aecec86d6f7ff32463cb8b0ed51",
+  "provenance": "human_lab_execution",
+  "source_url": "scenarios/ai-02-mcp-config-hijack-lab/lab_capture/LAB_NOTES.md"
+}

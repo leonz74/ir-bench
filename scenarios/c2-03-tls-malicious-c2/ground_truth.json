@@ -1,0 +1,11 @@
+{
+  "scenario_id": "c2-03-tls-malicious-c2",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1071.001",
+    "T1573"
+  ],
+  "evidence_sha256": "e39be345390c2ffeb2fd2f676b7045ac1b075daf3906d3eb84e0a67f1cecdea3",
+  "provenance": "external_public_dataset",
+  "source_url": "https://github.com/OISF/suricata-verify/blob/3b001617d3e4fded15fb99b8b9d94609d0d795f7/tests/bug-5713-01/TLSv1-Extracted-MaliciousC2.pcap"
+}
