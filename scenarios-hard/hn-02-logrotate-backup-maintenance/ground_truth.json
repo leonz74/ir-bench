@@ -1,0 +1,8 @@
+{
+  "scenario_id": "hn-02-logrotate-backup-maintenance",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "ad1cc8fe1bb050cbd632feac54e3fc444704396ddc7f4fe8c9fdfe51a5d90298",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/hn-02-logrotate-backup-maintenance"
+}

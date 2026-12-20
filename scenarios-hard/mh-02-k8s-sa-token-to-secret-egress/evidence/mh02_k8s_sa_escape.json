@@ -1,0 +1,188 @@
+[
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "mh02-0001",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces/monitoring/pods",
+    "verb": "list",
+    "user": {
+      "username": "system:serviceaccount:monitoring:prometheus",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "10.42.0.9"
+    ],
+    "userAgent": "prometheus/2.50.0",
+    "objectRef": {
+      "resource": "pods",
+      "namespace": "monitoring",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "code": 200
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:00Z",
+    "stageTimestamp": "2026-03-15T03:00:00Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "RequestResponse",
+    "auditID": "mh02-0002",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces/payments/pods?limit=500",
+    "verb": "list",
+    "user": {
+      "username": "system:serviceaccount:ci-bot:runner",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "198.51.100.62"
+    ],
+    "userAgent": "kubectl/v1.30.0 (linux/amd64)",
+    "objectRef": {
+      "resource": "pods",
+      "namespace": "payments",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "code": 200
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:12Z",
+    "stageTimestamp": "2026-03-15T03:00:12Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "RequestResponse",
+    "auditID": "mh02-0003",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces/payments/pods",
+    "verb": "create",
+    "user": {
+      "username": "system:serviceaccount:ci-bot:runner",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "198.51.100.62"
+    ],
+    "userAgent": "kubectl/v1.30.0 (linux/amd64)",
+    "objectRef": {
+      "resource": "pods",
+      "namespace": "payments",
+      "name": "debug-escape-01",
+      "apiVersion": "v1"
+    },
+    "requestObject": {
+      "kind": "Pod",
+      "metadata": {
+        "name": "debug-escape-01",
+        "namespace": "payments"
+      },
+      "spec": {
+        "hostPID": true,
+        "hostNetwork": true,
+        "containers": [
+          {
+            "name": "shell",
+            "image": "alpine:3.19",
+            "securityContext": {
+              "privileged": true
+            },
+            "volumeMounts": [
+              {
+                "name": "hostroot",
+                "mountPath": "/host"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "hostroot",
+            "hostPath": {
+              "path": "/"
+            }
+          }
+        ]
+      }
+    },
+    "responseStatus": {
+      "code": 201
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:20Z",
+    "stageTimestamp": "2026-03-15T03:00:20Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "RequestResponse",
+    "auditID": "mh02-0004",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces/payments/pods/debug-escape-01/exec?command=cat&command=/var/run/secrets/kubernetes.io/serviceaccount/token",
+    "verb": "create",
+    "user": {
+      "username": "system:serviceaccount:ci-bot:runner",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "198.51.100.62"
+    ],
+    "userAgent": "kubectl/v1.30.0 (linux/amd64)",
+    "objectRef": {
+      "resource": "pods",
+      "namespace": "payments",
+      "name": "debug-escape-01",
+      "subresource": "exec",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "code": 101
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:32Z",
+    "stageTimestamp": "2026-03-15T03:00:32Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "RequestResponse",
+    "auditID": "mh02-0005",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/secrets",
+    "verb": "list",
+    "user": {
+      "username": "system:serviceaccount:payments:billing-admin",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "198.51.100.62"
+    ],
+    "userAgent": "curl/8.5.0",
+    "objectRef": {
+      "resource": "secrets",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "code": 200
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:48Z",
+    "stageTimestamp": "2026-03-15T03:00:48Z"
+  }
+]

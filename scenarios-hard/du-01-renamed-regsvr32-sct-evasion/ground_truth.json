@@ -1,0 +1,11 @@
+{
+  "scenario_id": "du-01-renamed-regsvr32-sct-evasion",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1218.010",
+    "T1036.003"
+  ],
+  "evidence_sha256": "86deb4ac92a1e3f402510c19c87c6d1567bc29dc5829ee65aecb25bc593947f4",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/du-01-renamed-regsvr32-sct-evasion"
+}

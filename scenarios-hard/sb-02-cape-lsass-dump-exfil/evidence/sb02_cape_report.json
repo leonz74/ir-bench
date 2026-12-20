@@ -1,0 +1,90 @@
+{
+  "info": {
+    "id": 4088,
+    "score": 9.8,
+    "duration": 62,
+    "package": "exe",
+    "machine": {
+      "name": "win11-x64-02"
+    }
+  },
+  "target": {
+    "category": "file",
+    "file": {
+      "name": "diag_helper.exe",
+      "size": 196608,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "PE32+ executable"
+    }
+  },
+  "CAPE": {
+    "payloads": [
+      {
+        "name": "lsass_dumper",
+        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "yara": [
+          {
+            "name": "Credential_Dumper_MiniDump"
+          }
+        ]
+      }
+    ]
+  },
+  "signatures": [
+    {
+      "name": "credential_dump_lsass",
+      "severity": 3,
+      "description": "Opens lsass.exe with PROCESS_VM_READ and invokes MiniDumpWriteDump",
+      "marks": [
+        {
+          "ioc": "C:\\ProgramData\\d.dmp"
+        }
+      ]
+    },
+    {
+      "name": "exfil_http_post",
+      "severity": 3,
+      "description": "Uploads credential dump archive over TLS to 198.51.100.91:8443",
+      "marks": [
+        {
+          "ioc": "https://198.51.100.91:8443/collect"
+        }
+      ]
+    }
+  ],
+  "behavior": {
+    "processes": [
+      {
+        "pid": 2210,
+        "ppid": 1004,
+        "process_name": "diag_helper.exe",
+        "command_line": "C:\\Temp\\diag_helper.exe --dump"
+      }
+    ],
+    "summary": {
+      "file_created": [
+        "C:\\ProgramData\\d.dmp"
+      ],
+      "resolved_apis": [
+        "OpenProcess",
+        "MiniDumpWriteDump"
+      ],
+      "command_line": [
+        "rundll32.exe comsvcs.dll, MiniDump 652 C:\\ProgramData\\d.dmp full"
+      ]
+    }
+  },
+  "network": {
+    "hosts": [
+      "198.51.100.91"
+    ],
+    "http": [
+      {
+        "method": "POST",
+        "host": "198.51.100.91",
+        "port": 8443,
+        "uri": "/collect"
+      }
+    ]
+  }
+}

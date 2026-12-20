@@ -1,0 +1,12 @@
+{
+  "id": "hn-03-k8s-prometheus-readonly-scrape",
+  "title": "Hard-Negative Benign: Kubernetes Prometheus Read-Only Cluster Metrics Scrape",
+  "category": "hard_negative_benign",
+  "evidence_file": "hn03_k8s_prometheus_benign.json",
+  "format": "k8s_audit",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/hn-03-k8s-prometheus-readonly-scrape/evidence/hn03_k8s_prometheus_benign.json",
+  "upstream_license": "Apache-2.0"
+}

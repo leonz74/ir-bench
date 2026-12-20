@@ -1,0 +1,12 @@
+{
+  "scenario_id": "sb-01-cuckoo-injection-persistence",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1055",
+    "T1547.001",
+    "T1071.001"
+  ],
+  "evidence_sha256": "696a5b049a8b277c9071450fa1b640f0ff30f5c20112474f6c677d99abfed45d",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/sb-01-cuckoo-injection-persistence"
+}

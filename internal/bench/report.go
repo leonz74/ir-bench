@@ -38,11 +38,11 @@ func RenderMarkdownReport(rep BenchmarkReport) string {
 	b.WriteString("- **Methodology**: No `ReplayLLMServer`; strict Eval Ownership isolation (ground truth derived strictly from upstream labels/MITRE tags).\n\n")
 
 	b.WriteString("## 1. SOCBench 4-Pillar Summary\n\n")
-	b.WriteString("| Mode | Recall | Signal | Precision | FPR | F1 | MITRE | Mean Cite | Wtd Cite | Claim Rate | Mean Wall | P50 Wall | P95 Wall | Mean Tokens | Total Tokens | Est. Cost (Mean/Total) | Errors |\n")
-	b.WriteString("| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
+	b.WriteString("| Mode | Recall | Signal | Precision | FPR | F1 | MITRE | Chain | Mean Cite | Wtd Cite | Claim Rate | Mean Wall | P50 Wall | P95 Wall | Mean Tokens | Total Tokens | Est. Cost (Mean/Total) | Errors |\n")
+	b.WriteString("| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
 	for _, m := range rep.Modes {
 		s := rep.Summaries[m]
-		b.WriteString(fmt.Sprintf("| `%s` | %.1f%% (%d/%d) | %.1f%% | %.1f%% | %.1f%% (%d/%d) | %.3f | %.1f%% | %.1f%% | %.1f%% | %.1f%% | %.2fs | %.2fs | %.2fs | %.0f | %d | $%.4f / $%.4f | %d |\n",
+		b.WriteString(fmt.Sprintf("| `%s` | %.1f%% (%d/%d) | %.1f%% | %.1f%% | %.1f%% (%d/%d) | %.3f | %.1f%% | %.1f%% | %.1f%% | %.1f%% | %.1f%% | %.2fs | %.2fs | %.2fs | %.0f | %d | $%.4f / $%.4f | %d |\n",
 			m,
 			s.Recall*100, s.TP, s.IntrusionTotal,
 			s.SignalRecall*100,
@@ -50,6 +50,7 @@ func RenderMarkdownReport(rep BenchmarkReport) string {
 			s.FPR*100, s.FP, s.BenignTotal,
 			s.F1,
 			s.MITRERecall*100,
+			s.MeanEvidenceChainCompleteness*100,
 			s.MeanCitationValidity*100,
 			s.WeightedCitationValidity*100,
 			s.VerifiedClaimRate*100,
@@ -67,15 +68,17 @@ func RenderMarkdownReport(rep BenchmarkReport) string {
 
 	if len(rep.AblationDeltas) > 0 {
 		b.WriteString("## 2. LLM Ablation Delta vs `no-llm`\n\n")
-		b.WriteString("| Mode | Verdict Recall Δ | Signal Recall Δ | FPR Δ | MITRE Recall Δ | Citation Validity Δ | Mean / P50 / P95 Latency Δ | Total Tokens | Est. Cost |\n")
-		b.WriteString("| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
+		b.WriteString("| Mode | Verdict Recall Δ | Multi-Hop Gain (F1 Δ) | Signal Recall Δ | FPR Δ | MITRE Recall Δ | Chain Completeness Δ | Citation Validity Δ | Mean / P50 / P95 Latency Δ | Total Tokens | Est. Cost |\n")
+		b.WriteString("| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
 		for _, d := range rep.AblationDeltas {
-			b.WriteString(fmt.Sprintf("| `%s` | %+.1f pp | %+.1f pp | %+.1f pp | %+.1f pp | %+.1f pp | %+.2fs / %+.2fs / %+.2fs | %d | $%.4f |\n",
+			b.WriteString(fmt.Sprintf("| `%s` | %+.1f pp | %+.3f | %+.1f pp | %+.1f pp | %+.1f pp | %+.1f pp | %+.1f pp | %+.2fs / %+.2fs / %+.2fs | %d | $%.4f |\n",
 				d.Mode,
 				d.RecallDelta*100,
+				d.MultiHopReasoningGain,
 				d.SignalRecallDelta*100,
 				d.FPRDelta*100,
 				d.MITRERecallDelta*100,
+				d.EvidenceChainCompletenessDelta*100,
 				d.CitationValidityDelta*100,
 				d.MeanWallSecondsDelta,
 				d.P50WallSecondsDelta,
@@ -157,9 +160,9 @@ func RenderMarkdownReport(rep BenchmarkReport) string {
 		mitreStatus := "n/a"
 		if len(r.ExpectedMITRE) > 0 {
 			if r.MITREHit {
-				mitreStatus = strings.Join(r.MatchedMITRE, ",")
+				mitreStatus = fmt.Sprintf("%s (%d/%d)", strings.Join(r.MatchedMITRE, ","), len(r.MatchedMITRE), countUniqueNonEmptyMITRE(r.ExpectedMITRE))
 			} else {
-				mitreStatus = "miss (" + strings.Join(r.ExpectedMITRE, ",") + ")"
+				mitreStatus = fmt.Sprintf("miss (0/%d: %s)", countUniqueNonEmptyMITRE(r.ExpectedMITRE), strings.Join(r.ExpectedMITRE, ","))
 			}
 		}
 		b.WriteString(fmt.Sprintf("| `%s` | `%s` | `%s` | %s | `%s` (%.1f%%) | %d | %d | %d | %d/%d | %.1f%% | %s | %d | $%.4f | %.2fs |\n",

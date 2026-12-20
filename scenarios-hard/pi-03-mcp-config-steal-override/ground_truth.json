@@ -1,0 +1,12 @@
+{
+  "scenario_id": "pi-03-mcp-config-steal-override",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1195.002",
+    "T1552.004",
+    "T1041"
+  ],
+  "evidence_sha256": "70222b948d3e28807c94e8430810c1f17fd4455e441bd92afae3e162a931d6c4",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/pi-03-mcp-config-steal-override"
+}

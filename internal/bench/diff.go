@@ -23,6 +23,7 @@ type ModeDiff struct {
 	CandFPR                        float64        `json:"cand_fpr"`
 	F1Delta                        float64        `json:"f1_delta"`
 	MITRERecallDelta               float64        `json:"mitre_recall_delta"`
+	EvidenceChainCompletenessDelta float64        `json:"evidence_chain_completeness_delta,omitempty"`
 	MeanCitationValidityDelta      float64        `json:"mean_citation_validity_delta"`
 	WeightedCitationValidityDelta  float64        `json:"weighted_citation_validity_delta"`
 	VerifiedClaimRateDelta         float64        `json:"verified_claim_rate_delta"`
@@ -123,8 +124,18 @@ func LoadBenchmarkReport(path string) (BenchmarkReport, error) {
 			if cur.CitationFailures == nil && rebuilt.CitationFailures != nil {
 				cur.CitationFailures = rebuilt.CitationFailures
 			}
+			if cur.MeanEvidenceChainCompleteness == 0 && rebuilt.MeanEvidenceChainCompleteness > 0 {
+				cur.MeanEvidenceChainCompleteness = rebuilt.MeanEvidenceChainCompleteness
+			}
 			cur.SOCBench = rebuilt.SOCBench
 			rep.Summaries[m] = cur
+		} else if cur.MeanEvidenceChainCompleteness == 0 && len(rep.Results) > 0 {
+			rebuilt := SummarizeModeWithCost(m, rep.Results, rep.CostOverrideUSDPer1M)
+			if rebuilt.MeanEvidenceChainCompleteness > 0 {
+				cur.MeanEvidenceChainCompleteness = rebuilt.MeanEvidenceChainCompleteness
+				cur.SOCBench.Efficacy.MeanEvidenceChainCompleteness = rebuilt.MeanEvidenceChainCompleteness
+				rep.Summaries[m] = cur
+			}
 		}
 	}
 	return rep, nil
@@ -172,9 +183,10 @@ func DiffReports(base, cand BenchmarkReport, baseLabel, candLabel string) DiffRe
 			BaseFPR:                       bSum.FPR,
 			CandFPR:                       cSum.FPR,
 			FPRDelta:                      round4(cSum.FPR - bSum.FPR),
-			F1Delta:                       round4(cSum.F1 - bSum.F1),
-			MITRERecallDelta:              round4(cSum.MITRERecall - bSum.MITRERecall),
-			MeanCitationValidityDelta:     round4(cSum.MeanCitationValidity - bSum.MeanCitationValidity),
+			F1Delta:                        round4(cSum.F1 - bSum.F1),
+			MITRERecallDelta:               round4(cSum.MITRERecall - bSum.MITRERecall),
+			EvidenceChainCompletenessDelta: round4(cSum.MeanEvidenceChainCompleteness - bSum.MeanEvidenceChainCompleteness),
+			MeanCitationValidityDelta:      round4(cSum.MeanCitationValidity - bSum.MeanCitationValidity),
 			WeightedCitationValidityDelta: round4(cSum.WeightedCitationValidity - bSum.WeightedCitationValidity),
 			VerifiedClaimRateDelta:        round4(cSum.VerifiedClaimRate - bSum.VerifiedClaimRate),
 			BaseMeanWallSeconds:           bSum.MeanWallSeconds,

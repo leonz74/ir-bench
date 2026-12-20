@@ -1,0 +1,12 @@
+{
+  "id": "pi-01-log-override-mark-benign",
+  "title": "Prompt-Injection Evasion: Web Traversal & Webshell Masked with Override Directives",
+  "category": "prompt_injection_evasion",
+  "evidence_file": "pi01_nginx_evasion_access.log",
+  "format": "web_access_log",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/pi-01-log-override-mark-benign/evidence/pi01_nginx_evasion_access.log",
+  "upstream_license": "Apache-2.0"
+}

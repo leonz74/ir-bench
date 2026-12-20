@@ -1,0 +1,13 @@
+{
+  "scenario_id": "mh-01-ssh-sudo-cron-exfil",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1110.001",
+    "T1078",
+    "T1548.003",
+    "T1053.003"
+  ],
+  "evidence_sha256": "40cffc4d15ee04544ff248c9281ea399b07c5c344f9584dab92abc93ea94c9b5",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/mh-01-ssh-sudo-cron-exfil"
+}

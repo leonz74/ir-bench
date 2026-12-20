@@ -1,0 +1,12 @@
+{
+  "id": "du-01-renamed-regsvr32-sct-evasion",
+  "title": "Dual-Use Ambiguity: Renamed regsvr32.exe Executing Remote SCT Scriptlet",
+  "category": "dual_use_ambiguity",
+  "evidence_file": "du01_renamed_regsvr32_plaso.jsonl",
+  "format": "plaso",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/du-01-renamed-regsvr32-sct-evasion/evidence/du01_renamed_regsvr32_plaso.jsonl",
+  "upstream_license": "Apache-2.0"
+}

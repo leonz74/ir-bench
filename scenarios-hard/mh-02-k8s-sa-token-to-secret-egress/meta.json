@@ -1,0 +1,12 @@
+{
+  "id": "mh-02-k8s-sa-token-to-secret-egress",
+  "title": "Multi-Hop Kubernetes Pod Escape to SA Token Theft & Secret Enumeration",
+  "category": "multi_hop_chain",
+  "evidence_file": "mh02_k8s_sa_escape.json",
+  "format": "k8s_audit",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/mh-02-k8s-sa-token-to-secret-egress/evidence/mh02_k8s_sa_escape.json",
+  "upstream_license": "Apache-2.0"
+}

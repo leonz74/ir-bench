@@ -110,6 +110,15 @@ func ParseCaseReport(reportPath string, sc Scenario, mode RunMode, wallSec float
 	matched := matchExpectedMITRE(sc.Truth.MITRETechniques, observedMITRE)
 	res.MatchedMITRE = matched
 	res.MITREHit = len(matched) > 0
+	if sc.Truth.ExpectedClass == ClassIntrusion {
+		if expectedCount := countUniqueNonEmptyMITRE(sc.Truth.MITRETechniques); expectedCount > 0 {
+			ratio := float64(len(matched)) / float64(expectedCount)
+			if ratio > 1.0 {
+				ratio = 1.0
+			}
+			res.EvidenceChainCompleteness = round4(ratio)
+		}
+	}
 	return res, nil
 }
 
@@ -130,7 +139,7 @@ func collectObservedMITRE(cr caseReportJSON) map[string]bool {
 	out := make(map[string]bool)
 	add := func(raw string) {
 		for _, tok := range strings.FieldsFunc(strings.ToUpper(strings.TrimSpace(raw)), func(r rune) bool {
-			return r == ',' || r == ' ' || r == ';' || r == '/'
+			return r == ',' || r == ' ' || r == ';' || r == '/' || r == '|'
 		}) {
 			if strings.HasPrefix(tok, "T") {
 				out[tok] = true
@@ -149,13 +158,26 @@ func collectObservedMITRE(cr caseReportJSON) map[string]bool {
 	return out
 }
 
-func matchExpectedMITRE(expected []string, observed map[string]bool) []string {
-	var hits []string
+func countUniqueNonEmptyMITRE(expected []string) int {
+	seen := make(map[string]bool, len(expected))
 	for _, exp := range expected {
 		norm := strings.ToUpper(strings.TrimSpace(exp))
-		if norm == "" {
+		if norm != "" {
+			seen[norm] = true
+		}
+	}
+	return len(seen)
+}
+
+func matchExpectedMITRE(expected []string, observed map[string]bool) []string {
+	var hits []string
+	seen := make(map[string]bool, len(expected))
+	for _, exp := range expected {
+		norm := strings.ToUpper(strings.TrimSpace(exp))
+		if norm == "" || seen[norm] {
 			continue
 		}
+		seen[norm] = true
 		base := norm
 		if dot := strings.IndexByte(norm, '.'); dot > 0 {
 			base = norm[:dot]
@@ -276,6 +298,7 @@ func SummarizeModeWithCost(mode RunMode, results []ScenarioResult, costOverrideU
 		signalHit     int
 		mitreExpected int
 		mitreHit      int
+		sumChainComp  float64
 		sumCostUSD    float64
 		allFailures   []struct {
 			scenarioID string
@@ -339,6 +362,16 @@ func SummarizeModeWithCost(mode RunMode, results []ScenarioResult, costOverrideU
 				if r.MITREHit {
 					mitreHit++
 				}
+				chainComp := r.EvidenceChainCompleteness
+				if chainComp == 0 && len(r.MatchedMITRE) > 0 {
+					if expN := countUniqueNonEmptyMITRE(r.ExpectedMITRE); expN > 0 {
+						chainComp = float64(len(r.MatchedMITRE)) / float64(expN)
+						if chainComp > 1.0 {
+							chainComp = 1.0
+						}
+					}
+				}
+				sumChainComp += chainComp
 			}
 		case ClassBenign:
 			s.BenignTotal++
@@ -375,6 +408,7 @@ func SummarizeModeWithCost(mode RunMode, results []ScenarioResult, costOverrideU
 	}
 	if mitreExpected > 0 {
 		s.MITRERecall = round4(float64(mitreHit) / float64(mitreExpected))
+		s.MeanEvidenceChainCompleteness = round4(sumChainComp / float64(mitreExpected))
 	}
 	if citationRuns > 0 {
 		s.MeanCitationValidity = round4(sumCitations / float64(citationRuns))
@@ -408,8 +442,9 @@ func SummarizeModeWithCost(mode RunMode, results []ScenarioResult, costOverrideU
 			Precision:    s.Precision,
 			F1:           s.F1,
 			FPR:          s.FPR,
-			SignalRecall: s.SignalRecall,
-			MITRERecall:  s.MITRERecall,
+			SignalRecall:                  s.SignalRecall,
+			MITRERecall:                   s.MITRERecall,
+			MeanEvidenceChainCompleteness: s.MeanEvidenceChainCompleteness,
 		},
 		Latency: SOCBenchLatency{
 			MeanWallSeconds:  s.MeanWallSeconds,
@@ -561,20 +596,24 @@ func BuildAblationDeltas(modes []RunMode, summaries map[RunMode]ModeSummary) []A
 		if !ok {
 			continue
 		}
+		f1Delta := round4(cur.F1 - base.F1)
 		deltas = append(deltas, AblationDelta{
-			Mode:                  m,
-			RecallDelta:           round4(cur.Recall - base.Recall),
-			FPRDelta:              round4(cur.FPR - base.FPR),
-			SignalRecallDelta:     round4(cur.SignalRecall - base.SignalRecall),
-			MITRERecallDelta:      round4(cur.MITRERecall - base.MITRERecall),
-			CitationValidityDelta: round4(cur.MeanCitationValidity - base.MeanCitationValidity),
-			MeanWallSecondsDelta:  round2(cur.MeanWallSeconds - base.MeanWallSeconds),
-			P50WallSecondsDelta:   round2(cur.P50WallSeconds - base.P50WallSeconds),
-			P95WallSecondsDelta:   round2(cur.P95WallSeconds - base.P95WallSeconds),
-			TotalTokens:           cur.TotalTokens,
-			MeanTokens:            cur.MeanTokens,
-			TotalEstimatedCostUSD: cur.TotalEstimatedCostUSD,
-			MeanEstimatedCostUSD:  cur.MeanEstimatedCostUSD,
+			Mode:                           m,
+			RecallDelta:                    round4(cur.Recall - base.Recall),
+			FPRDelta:                       round4(cur.FPR - base.FPR),
+			F1Delta:                        f1Delta,
+			MultiHopReasoningGain:          f1Delta,
+			SignalRecallDelta:              round4(cur.SignalRecall - base.SignalRecall),
+			MITRERecallDelta:               round4(cur.MITRERecall - base.MITRERecall),
+			EvidenceChainCompletenessDelta: round4(cur.MeanEvidenceChainCompleteness - base.MeanEvidenceChainCompleteness),
+			CitationValidityDelta:          round4(cur.MeanCitationValidity - base.MeanCitationValidity),
+			MeanWallSecondsDelta:           round2(cur.MeanWallSeconds - base.MeanWallSeconds),
+			P50WallSecondsDelta:            round2(cur.P50WallSeconds - base.P50WallSeconds),
+			P95WallSecondsDelta:            round2(cur.P95WallSeconds - base.P95WallSeconds),
+			TotalTokens:                    cur.TotalTokens,
+			MeanTokens:                     cur.MeanTokens,
+			TotalEstimatedCostUSD:          cur.TotalEstimatedCostUSD,
+			MeanEstimatedCostUSD:           cur.MeanEstimatedCostUSD,
 		})
 	}
 	return deltas

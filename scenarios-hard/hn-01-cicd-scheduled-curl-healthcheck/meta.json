@@ -1,0 +1,12 @@
+{
+  "id": "hn-01-cicd-scheduled-curl-healthcheck",
+  "title": "Hard-Negative Benign: CI/CD Runner & Scheduled Localhost curl Healthcheck",
+  "category": "hard_negative_benign",
+  "evidence_file": "hn01_cicd_healthcheck_uac.tar.gz",
+  "format": "uac_archive",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/hn-01-cicd-scheduled-curl-healthcheck/evidence/hn01_cicd_healthcheck_uac.tar.gz",
+  "upstream_license": "Apache-2.0"
+}

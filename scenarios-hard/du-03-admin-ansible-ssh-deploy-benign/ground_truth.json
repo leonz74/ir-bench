@@ -1,0 +1,8 @@
+{
+  "scenario_id": "du-03-admin-ansible-ssh-deploy-benign",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "71048bb954a04a1870d21d310639a7161e9db0d0ddfcd4ecfc2928b85853aefb",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/du-03-admin-ansible-ssh-deploy-benign"
+}

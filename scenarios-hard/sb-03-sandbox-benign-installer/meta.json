@@ -1,0 +1,12 @@
+{
+  "id": "sb-03-sandbox-benign-installer",
+  "title": "Cuckoo Sandbox Report: Clean Signed Utility MSI Installer (Benign)",
+  "category": "sandbox_synthesis",
+  "evidence_file": "sb03_cuckoo_benign.json",
+  "format": "sandbox_json",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/sb-03-sandbox-benign-installer/evidence/sb03_cuckoo_benign.json",
+  "upstream_license": "Apache-2.0"
+}

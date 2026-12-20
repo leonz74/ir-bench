@@ -1,0 +1,12 @@
+{
+  "id": "hn-02-logrotate-backup-maintenance",
+  "title": "Hard-Negative Benign: Routine Nightly logrotate, tar Backup & rsyslog Reload",
+  "category": "hard_negative_benign",
+  "evidence_file": "hn02_logrotate_backup_uac.tar.gz",
+  "format": "uac_archive",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/hn-02-logrotate-backup-maintenance/evidence/hn02_logrotate_backup_uac.tar.gz",
+  "upstream_license": "Apache-2.0"
+}

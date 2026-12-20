@@ -1,0 +1,12 @@
+{
+  "id": "mh-04-web-sqli-drop-beacon-chain",
+  "title": "Multi-Hop Web SQLi/Upload RCE to /tmp Dropper & Outbound Beacon",
+  "category": "multi_hop_chain",
+  "evidence_file": "mh04_web_drop_beacon_uac.tar.gz",
+  "format": "uac_archive",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/mh-04-web-sqli-drop-beacon-chain/evidence/mh04_web_drop_beacon_uac.tar.gz",
+  "upstream_license": "Apache-2.0"
+}

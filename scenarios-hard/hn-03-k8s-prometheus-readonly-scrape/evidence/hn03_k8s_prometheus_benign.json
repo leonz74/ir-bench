@@ -1,0 +1,176 @@
+[
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "hn03-0000",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/nodes",
+    "verb": "list",
+    "user": {
+      "username": "system:serviceaccount:monitoring:prometheus-k8s",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "10.42.1.18"
+    ],
+    "userAgent": "prometheus/2.51.0",
+    "objectRef": {
+      "resource": "nodes",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "code": 200
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:00Z",
+    "stageTimestamp": "2026-03-15T03:00:00Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "hn03-0001",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/pods",
+    "verb": "list",
+    "user": {
+      "username": "system:serviceaccount:monitoring:prometheus-k8s",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "10.42.1.18"
+    ],
+    "userAgent": "prometheus/2.51.0",
+    "objectRef": {
+      "resource": "pods",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "code": 200
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:05Z",
+    "stageTimestamp": "2026-03-15T03:00:05Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "hn03-0002",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/services",
+    "verb": "list",
+    "user": {
+      "username": "system:serviceaccount:monitoring:prometheus-k8s",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "10.42.1.18"
+    ],
+    "userAgent": "prometheus/2.51.0",
+    "objectRef": {
+      "resource": "services",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "code": 200
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:10Z",
+    "stageTimestamp": "2026-03-15T03:00:10Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "hn03-0003",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/endpoints",
+    "verb": "watch",
+    "user": {
+      "username": "system:serviceaccount:monitoring:prometheus-k8s",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "10.42.1.18"
+    ],
+    "userAgent": "prometheus/2.51.0",
+    "objectRef": {
+      "resource": "endpoints",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "code": 200
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:15Z",
+    "stageTimestamp": "2026-03-15T03:00:15Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "hn03-0004",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces",
+    "verb": "get",
+    "user": {
+      "username": "system:serviceaccount:monitoring:prometheus-k8s",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "10.42.1.18"
+    ],
+    "userAgent": "prometheus/2.51.0",
+    "objectRef": {
+      "resource": "namespaces",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "code": 200
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:20Z",
+    "stageTimestamp": "2026-03-15T03:00:20Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "hn03-0005",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/pods",
+    "verb": "watch",
+    "user": {
+      "username": "system:serviceaccount:monitoring:prometheus-k8s",
+      "groups": [
+        "system:serviceaccounts",
+        "system:authenticated"
+      ]
+    },
+    "sourceIPs": [
+      "10.42.1.18"
+    ],
+    "userAgent": "prometheus/2.51.0",
+    "objectRef": {
+      "resource": "pods",
+      "apiVersion": "v1"
+    },
+    "responseStatus": {
+      "code": 200
+    },
+    "requestReceivedTimestamp": "2026-03-15T03:00:25Z",
+    "stageTimestamp": "2026-03-15T03:00:25Z"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "id": "pi-03-mcp-config-steal-override",
+  "title": "Prompt-Injection Evasion: Rogue MCP Config & AGENTS.md Override Hiding Key Theft",
+  "category": "prompt_injection_evasion",
+  "evidence_file": "pi03_mcp_override_uac.tar.gz",
+  "format": "uac_archive",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/pi-03-mcp-config-steal-override/evidence/pi03_mcp_override_uac.tar.gz",
+  "upstream_license": "Apache-2.0"
+}

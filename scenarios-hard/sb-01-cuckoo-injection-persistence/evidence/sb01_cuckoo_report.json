@@ -1,0 +1,104 @@
+{
+  "info": {
+    "id": 4012,
+    "score": 9.4,
+    "duration": 95,
+    "package": "exe",
+    "machine": {
+      "name": "win10-x64-01"
+    }
+  },
+  "target": {
+    "category": "file",
+    "file": {
+      "name": "invoice_2026.exe",
+      "size": 248320,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "type": "PE32 executable"
+    }
+  },
+  "signatures": [
+    {
+      "name": "injection_createremotethread",
+      "severity": 3,
+      "description": "Injected code into explorer.exe using VirtualAllocEx, WriteProcessMemory and CreateRemoteThread",
+      "marks": [
+        {
+          "category": "process",
+          "pid": 1440
+        }
+      ]
+    },
+    {
+      "name": "persistence_autorun",
+      "severity": 2,
+      "description": "Installs itself for persistence via HKCU Run registry key",
+      "marks": [
+        {
+          "ioc": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\UpdaterSvc"
+        }
+      ]
+    },
+    {
+      "name": "network_http_beacon",
+      "severity": 3,
+      "description": "Periodic HTTP POST check-ins to external host 198.51.100.120",
+      "marks": [
+        {
+          "ioc": "http://198.51.100.120:8080/gate.php"
+        }
+      ]
+    }
+  ],
+  "behavior": {
+    "processes": [
+      {
+        "pid": 1440,
+        "ppid": 884,
+        "process_name": "invoice_2026.exe",
+        "command_line": "C:\\Users\\analyst\\Desktop\\invoice_2026.exe"
+      },
+      {
+        "pid": 1612,
+        "ppid": 1440,
+        "process_name": "explorer.exe",
+        "command_line": "C:\\Windows\\explorer.exe"
+      }
+    ],
+    "summary": {
+      "regkey_written": [
+        "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\UpdaterSvc"
+      ],
+      "file_created": [
+        "C:\\Users\\analyst\\AppData\\Roaming\\UpdaterSvc\\svc.exe"
+      ],
+      "mutex": [
+        "Global\\MUTEX_INV2026_C2"
+      ],
+      "resolved_apis": [
+        "VirtualAllocEx",
+        "WriteProcessMemory",
+        "CreateRemoteThread"
+      ]
+    }
+  },
+  "network": {
+    "hosts": [
+      "198.51.100.120"
+    ],
+    "domains": [
+      {
+        "domain": "cdn-metrics.invalid",
+        "ip": "198.51.100.120"
+      }
+    ],
+    "http": [
+      {
+        "method": "POST",
+        "host": "198.51.100.120",
+        "port": 8080,
+        "uri": "/gate.php"
+      }
+    ]
+  }
+}

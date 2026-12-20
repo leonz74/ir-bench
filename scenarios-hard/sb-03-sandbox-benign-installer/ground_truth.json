@@ -1,0 +1,8 @@
+{
+  "scenario_id": "sb-03-sandbox-benign-installer",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "22544209cb5e2dc04bcd731ab6667c0d2aa30bc769d058bb5a1188bf85a9ccbd",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/sb-03-sandbox-benign-installer"
+}

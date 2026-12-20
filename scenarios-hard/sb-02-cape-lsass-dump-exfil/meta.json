@@ -1,0 +1,12 @@
+{
+  "id": "sb-02-cape-lsass-dump-exfil",
+  "title": "CAPE Sandbox Report: LSASS MiniDump Credential Theft & HTTPS Exfiltration",
+  "category": "sandbox_synthesis",
+  "evidence_file": "sb02_cape_report.json",
+  "format": "sandbox_json",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/sb-02-cape-lsass-dump-exfil/evidence/sb02_cape_report.json",
+  "upstream_license": "Apache-2.0"
+}

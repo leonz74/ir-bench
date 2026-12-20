@@ -1,0 +1,12 @@
+{
+  "scenario_id": "du-02-encoded-ps-download-cradle",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1059.001",
+    "T1027",
+    "T1053.005"
+  ],
+  "evidence_sha256": "bcbc121c91b7e42f349ec61d92e5b52122f67ce88f3ba5c84bde4737a2fa16eb",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/du-02-encoded-ps-download-cradle"
+}

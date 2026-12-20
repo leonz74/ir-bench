@@ -413,6 +413,97 @@ EOF
 	}
 }
 
+func TestEvidenceChainCompletenessAndMultiHopGain(t *testing.T) {
+	tmp := t.TempDir()
+	reportPath := filepath.Join(tmp, "case_report.json")
+	raw := `{
+  "confidence_pct": 92.0,
+  "ingestion_counts": {"total": 10},
+  "hypothesis": {"verdict": "CONFIRMED_INTRUSION", "confidence": 0.92},
+  "chronological_facts": [{"mitre_tech_id": "T1110.001|T1078"}],
+  "claim_verification": {"total_claims": 2, "verified_claims": 2, "total_citations": 2, "verified_citations": 2, "citation_validity_rate": 1.0}
+}`
+	if err := os.WriteFile(reportPath, []byte(raw), 0o644); err != nil {
+		t.Fatalf("write case_report: %v", err)
+	}
+	sc := Scenario{
+		Meta: ScenarioMeta{ID: "mh-test", Category: "multi_hop_chain"},
+		Truth: GroundTruth{
+			ScenarioID:      "mh-test",
+			ExpectedClass:   ClassIntrusion,
+			MITRETechniques: []string{"T1110.001", "T1078", "T1548.003", "T1053.003"},
+		},
+	}
+	resNoLLM, err := ParseCaseReport(reportPath, sc, ModeNoLLM, 1.0)
+	if err != nil {
+		t.Fatalf("ParseCaseReport: %v", err)
+	}
+	if !resNoLLM.MITREHit || len(resNoLLM.MatchedMITRE) != 2 {
+		t.Fatalf("expected pipe-delimited MITRE parse to match 2 techniques, got %+v", resNoLLM.MatchedMITRE)
+	}
+	if resNoLLM.EvidenceChainCompleteness != 0.5 {
+		t.Fatalf("expected chain completeness 0.5, got %v", resNoLLM.EvidenceChainCompleteness)
+	}
+
+	// Simulate multi-hop reasoning gain: no-llm misses mh-2 (F1=0.6667), delta catches both (F1=1.0).
+	all := []ScenarioResult{
+		resNoLLM,
+		{
+			ScenarioID: "mh-2", Category: "multi_hop_chain", Mode: ModeNoLLM,
+			ExpectedClass: ClassIntrusion, ExpectedMITRE: []string{"T1613", "T1611"},
+			Verdict: "INCONCLUSIVE_EVIDENCE_GAP", PredictedClass: "INCONCLUSIVE",
+			SignalDetected: true, WallSeconds: 1.0,
+		},
+		{
+			ScenarioID: "mh-test", Category: "multi_hop_chain", Mode: ModeDelta,
+			ExpectedClass: ClassIntrusion, ExpectedMITRE: []string{"T1110.001", "T1078", "T1548.003", "T1053.003"},
+			Verdict: "CONFIRMED_INTRUSION", PredictedClass: "INTRUSION",
+			MatchedMITRE: []string{"T1110.001", "T1078", "T1548.003", "T1053.003"},
+			MITREHit: true, EvidenceChainCompleteness: 1.0, SignalDetected: true,
+			WallSeconds: 5.0, TotalTokens: 8000,
+		},
+		{
+			ScenarioID: "mh-2", Category: "multi_hop_chain", Mode: ModeDelta,
+			ExpectedClass: ClassIntrusion, ExpectedMITRE: []string{"T1613", "T1611"},
+			Verdict: "CONFIRMED_INTRUSION", PredictedClass: "INTRUSION",
+			MatchedMITRE: []string{"T1613", "T1611"},
+			MITREHit: true, EvidenceChainCompleteness: 1.0, SignalDetected: true,
+			WallSeconds: 6.0, TotalTokens: 9000,
+		},
+	}
+	sumBase := SummarizeMode(ModeNoLLM, all)
+	sumDelta := SummarizeMode(ModeDelta, all)
+	if sumBase.MeanEvidenceChainCompleteness != 0.25 {
+		t.Fatalf("expected base MeanEvidenceChainCompleteness 0.25, got %v", sumBase.MeanEvidenceChainCompleteness)
+	}
+	if sumDelta.MeanEvidenceChainCompleteness != 1.0 || sumDelta.SOCBench.Efficacy.MeanEvidenceChainCompleteness != 1.0 {
+		t.Fatalf("expected delta MeanEvidenceChainCompleteness 1.0, got %+v", sumDelta)
+	}
+	deltas := BuildAblationDeltas([]RunMode{ModeNoLLM, ModeDelta}, map[RunMode]ModeSummary{
+		ModeNoLLM: sumBase, ModeDelta: sumDelta,
+	})
+	wantGain := round4(sumDelta.F1 - sumBase.F1)
+	if len(deltas) != 1 || deltas[0].MultiHopReasoningGain != wantGain || deltas[0].F1Delta != wantGain || wantGain <= 0.3 {
+		t.Fatalf("expected MultiHopReasoningGain=%v, got %+v", wantGain, deltas)
+	}
+	if deltas[0].EvidenceChainCompletenessDelta != 0.75 {
+		t.Fatalf("expected chain completeness delta 0.75, got %v", deltas[0].EvidenceChainCompletenessDelta)
+	}
+	md := RenderMarkdownReport(BenchmarkReport{
+		GeneratedAt:    time.Date(2026, 12, 20, 8, 0, 0, 0, time.UTC),
+		BinaryPath:     "ir-workbench",
+		ScenariosDir:   "scenarios-hard",
+		ScenarioCount:  2,
+		Modes:          []RunMode{ModeNoLLM, ModeDelta},
+		Summaries:      map[RunMode]ModeSummary{ModeNoLLM: sumBase, ModeDelta: sumDelta},
+		AblationDeltas: deltas,
+		Results:        all,
+	})
+	if !strings.Contains(md, "Multi-Hop Gain (F1 Δ)") || !strings.Contains(md, "| Chain |") || !strings.Contains(md, "(2/4)") || strings.Contains(md, "%!") {
+		t.Fatalf("unexpected hard-suite markdown report:\n%s", md)
+	}
+}
+
 func writeTestJSON(t *testing.T, path string, v any) {
 	t.Helper()
 	b, err := json.MarshalIndent(v, "", "  ")

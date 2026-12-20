@@ -1,0 +1,11 @@
+{
+  "scenario_id": "sb-02-cape-lsass-dump-exfil",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1003.001",
+    "T1041"
+  ],
+  "evidence_sha256": "457af08b2efe4f594389a1bd4e3f27c49ff7f03f0f5641f4ff936a83b030858c",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/sb-02-cape-lsass-dump-exfil"
+}

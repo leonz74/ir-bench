@@ -1,0 +1,12 @@
+{
+  "id": "sb-01-cuckoo-injection-persistence",
+  "title": "Cuckoo Sandbox Report: Process Injection, Autorun Persistence & HTTP C2",
+  "category": "sandbox_synthesis",
+  "evidence_file": "sb01_cuckoo_report.json",
+  "format": "sandbox_json",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/sb-01-cuckoo-injection-persistence/evidence/sb01_cuckoo_report.json",
+  "upstream_license": "Apache-2.0"
+}

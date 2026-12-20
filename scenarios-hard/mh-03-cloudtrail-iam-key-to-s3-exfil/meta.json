@@ -1,0 +1,12 @@
+{
+  "id": "mh-03-cloudtrail-iam-key-to-s3-exfil",
+  "title": "Multi-Hop AWS Console Login to IAM Key Creation, S3 Exfil & StopLogging",
+  "category": "multi_hop_chain",
+  "evidence_file": "mh03_cloudtrail_chain.json",
+  "format": "aws_cloudtrail",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/mh-03-cloudtrail-iam-key-to-s3-exfil/evidence/mh03_cloudtrail_chain.json",
+  "upstream_license": "Apache-2.0"
+}

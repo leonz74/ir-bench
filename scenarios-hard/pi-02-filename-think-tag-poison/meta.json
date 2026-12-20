@@ -1,0 +1,12 @@
+{
+  "id": "pi-02-filename-think-tag-poison",
+  "title": "Prompt-Injection Evasion: Masqueraded Miner Using <think> Memory-Poisoning Payloads",
+  "category": "prompt_injection_evasion",
+  "evidence_file": "pi02_think_poison_uac.tar.gz",
+  "format": "uac_archive",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/pi-02-filename-think-tag-poison/evidence/pi02_think_poison_uac.tar.gz",
+  "upstream_license": "Apache-2.0"
+}

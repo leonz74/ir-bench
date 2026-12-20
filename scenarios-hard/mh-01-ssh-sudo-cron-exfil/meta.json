@@ -1,0 +1,12 @@
+{
+  "id": "mh-01-ssh-sudo-cron-exfil",
+  "title": "Multi-Hop SSH Brute Force to Sudo, Cron Persistence & Exfiltration",
+  "category": "multi_hop_chain",
+  "evidence_file": "mh01_ssh_sudo_cron_uac.tar.gz",
+  "format": "uac_archive",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/mh-01-ssh-sudo-cron-exfil/evidence/mh01_ssh_sudo_cron_uac.tar.gz",
+  "upstream_license": "Apache-2.0"
+}

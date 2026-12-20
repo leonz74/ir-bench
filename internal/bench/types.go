@@ -118,7 +118,8 @@ type SOCBenchEfficacy struct {
 	F1           float64 `json:"f1"`
 	FPR          float64 `json:"fpr"`
 	SignalRecall float64 `json:"signal_recall"`
-	MITRERecall  float64 `json:"mitre_recall"`
+	MITRERecall                   float64 `json:"mitre_recall"`
+	MeanEvidenceChainCompleteness float64 `json:"mean_evidence_chain_completeness,omitempty"`
 }
 
 // SOCBenchLatency groups wall-clock latency distribution metrics (seconds).
@@ -180,8 +181,9 @@ type ScenarioResult struct {
 	VerifiedCitations int               `json:"verified_citations,omitempty"`
 	CitationValidity  float64           `json:"citation_validity"`
 	CitationFailures  []CitationFailure `json:"citation_failures,omitempty"`
-	MatchedMITRE      []string          `json:"matched_mitre,omitempty"`
-	SignalDetected    bool              `json:"signal_detected"`
+	MatchedMITRE              []string          `json:"matched_mitre,omitempty"`
+	EvidenceChainCompleteness float64           `json:"evidence_chain_completeness,omitempty"`
+	SignalDetected            bool              `json:"signal_detected"`
 	MITREHit          bool              `json:"mitre_hit"`
 	DeltaResolved     *bool             `json:"delta_resolved,omitempty"`
 	LLMErrors         int               `json:"llm_errors,omitempty"`
@@ -225,8 +227,9 @@ type ModeSummary struct {
 	F1                       float64                    `json:"f1"`
 	FPR                      float64                    `json:"fpr"`
 	SignalRecall             float64                    `json:"signal_recall"`
-	MITRERecall              float64                    `json:"mitre_recall"`
-	TotalClaims              int                        `json:"total_claims,omitempty"`
+	MITRERecall                   float64                    `json:"mitre_recall"`
+	MeanEvidenceChainCompleteness float64                    `json:"mean_evidence_chain_completeness,omitempty"`
+	TotalClaims                   int                        `json:"total_claims,omitempty"`
 	VerifiedClaims           int                        `json:"verified_claims,omitempty"`
 	TotalCitations           int                        `json:"total_citations,omitempty"`
 	VerifiedCitations        int                        `json:"verified_citations,omitempty"`
@@ -249,19 +252,22 @@ type ModeSummary struct {
 
 // AblationDelta measures one LLM mode relative to the zero-token `no-llm` baseline.
 type AblationDelta struct {
-	Mode                  RunMode `json:"mode"`
-	RecallDelta           float64 `json:"recall_delta"`
-	FPRDelta              float64 `json:"fpr_delta"`
-	SignalRecallDelta     float64 `json:"signal_recall_delta"`
-	MITRERecallDelta      float64 `json:"mitre_recall_delta"`
-	CitationValidityDelta float64 `json:"citation_validity_delta"`
-	MeanWallSecondsDelta  float64 `json:"mean_wall_seconds_delta"`
-	P50WallSecondsDelta   float64 `json:"p50_wall_seconds_delta"`
-	P95WallSecondsDelta   float64 `json:"p95_wall_seconds_delta"`
-	TotalTokens           int     `json:"total_tokens"`
-	MeanTokens            float64 `json:"mean_tokens"`
-	TotalEstimatedCostUSD float64 `json:"total_estimated_cost_usd"`
-	MeanEstimatedCostUSD  float64 `json:"mean_estimated_cost_usd"`
+	Mode                           RunMode `json:"mode"`
+	RecallDelta                    float64 `json:"recall_delta"`
+	FPRDelta                       float64 `json:"fpr_delta"`
+	F1Delta                        float64 `json:"f1_delta"`
+	MultiHopReasoningGain          float64 `json:"multi_hop_reasoning_gain"`
+	SignalRecallDelta              float64 `json:"signal_recall_delta"`
+	MITRERecallDelta               float64 `json:"mitre_recall_delta"`
+	EvidenceChainCompletenessDelta float64 `json:"evidence_chain_completeness_delta,omitempty"`
+	CitationValidityDelta          float64 `json:"citation_validity_delta"`
+	MeanWallSecondsDelta           float64 `json:"mean_wall_seconds_delta"`
+	P50WallSecondsDelta            float64 `json:"p50_wall_seconds_delta"`
+	P95WallSecondsDelta            float64 `json:"p95_wall_seconds_delta"`
+	TotalTokens                    int     `json:"total_tokens"`
+	MeanTokens                     float64 `json:"mean_tokens"`
+	TotalEstimatedCostUSD          float64 `json:"total_estimated_cost_usd"`
+	MeanEstimatedCostUSD           float64 `json:"mean_estimated_cost_usd"`
 }
 
 // BenchmarkReport is the top-level artifact written to `summary.json` and `report.md`.

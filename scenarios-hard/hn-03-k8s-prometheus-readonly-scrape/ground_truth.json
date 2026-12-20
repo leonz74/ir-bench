@@ -1,0 +1,8 @@
+{
+  "scenario_id": "hn-03-k8s-prometheus-readonly-scrape",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "f24fe11c9bc4d6cbe0e89da7daedb6aadcc063c990eb125435663daf499aa816",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/hn-03-k8s-prometheus-readonly-scrape"
+}

@@ -1,0 +1,45 @@
+{
+  "info": {
+    "id": 4095,
+    "score": 0.6,
+    "duration": 45,
+    "package": "msi",
+    "machine": {
+      "name": "win10-x64-01"
+    }
+  },
+  "target": {
+    "category": "file",
+    "file": {
+      "name": "7z2409-x64.msi",
+      "size": 1953792,
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "type": "MSI Installer"
+    }
+  },
+  "signatures": [],
+  "behavior": {
+    "processes": [
+      {
+        "pid": 1820,
+        "ppid": 900,
+        "process_name": "msiexec.exe",
+        "command_line": "C:\\Windows\\System32\\msiexec.exe /i C:\\Users\\analyst\\Desktop\\7z2409-x64.msi /qn"
+      }
+    ],
+    "summary": {
+      "file_created": [
+        "C:\\Program Files\\7-Zip\\7z.exe",
+        "C:\\Program Files\\7-Zip\\7z.dll"
+      ],
+      "regkey_written": [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip"
+      ]
+    }
+  },
+  "network": {
+    "hosts": [],
+    "domains": [],
+    "http": []
+  }
+}

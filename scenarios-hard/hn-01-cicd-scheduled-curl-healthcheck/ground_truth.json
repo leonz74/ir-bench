@@ -1,0 +1,8 @@
+{
+  "scenario_id": "hn-01-cicd-scheduled-curl-healthcheck",
+  "expected_class": "BENIGN",
+  "mitre_techniques": [],
+  "evidence_sha256": "1875d365ad83f3ce324820deed43b3a5df49c95f58ac16ba20853642153fc1db",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/hn-01-cicd-scheduled-curl-healthcheck"
+}

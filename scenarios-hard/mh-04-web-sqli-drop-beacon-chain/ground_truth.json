@@ -1,0 +1,13 @@
+{
+  "scenario_id": "mh-04-web-sqli-drop-beacon-chain",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1190",
+    "T1059.004",
+    "T1105",
+    "T1071.001"
+  ],
+  "evidence_sha256": "dded3dca3d5a8a8287137d1117691bcb7a201bca7983076108086a15beeb83fc",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/mh-04-web-sqli-drop-beacon-chain"
+}

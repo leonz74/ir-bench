@@ -1,0 +1,12 @@
+{
+  "id": "du-02-encoded-ps-download-cradle",
+  "title": "Dual-Use Ambiguity: Office-Spawned Encoded PowerShell Download Cradle & Schtask",
+  "category": "dual_use_ambiguity",
+  "evidence_file": "du02_encoded_ps_plaso.jsonl",
+  "format": "plaso",
+  "provenance": "human_lab_execution",
+  "upstream_repo": "local/ir-bench",
+  "upstream_commit": "hard-v1.0",
+  "upstream_path": "scenarios-hard/du-02-encoded-ps-download-cradle/evidence/du02_encoded_ps_plaso.jsonl",
+  "upstream_license": "Apache-2.0"
+}

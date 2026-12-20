@@ -1,0 +1,12 @@
+{
+  "scenario_id": "mh-02-k8s-sa-token-to-secret-egress",
+  "expected_class": "INTRUSION",
+  "mitre_techniques": [
+    "T1613",
+    "T1611",
+    "T1552.007"
+  ],
+  "evidence_sha256": "67cab2ca86aa5e9da1bd52f7d21e9e8eb4947e8505a78bda6d07fbc3f98ebfe4",
+  "provenance": "human_lab_execution",
+  "source_url": "https://github.com/leonz74/ir-bench/tree/main/scenarios-hard/mh-02-k8s-sa-token-to-secret-egress"
+}
