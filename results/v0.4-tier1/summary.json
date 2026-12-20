@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T08:23:58.255872Z",
+  "generated_at": "2026-12-20T13:50:03.181243Z",
   "binary_path": "ir-workbench",
   "scenarios_dir": "scenarios",
   "scenario_count": 30,
@@ -27,23 +27,23 @@
       "f1": 1,
       "fpr": 0,
       "signal_recall": 1,
-      "mitre_recall": 1,
-      "mean_evidence_chain_completeness": 0.85,
-      "total_claims": 216,
-      "verified_claims": 180,
-      "total_citations": 514,
-      "verified_citations": 514,
+      "mitre_recall": 0.95,
+      "mean_evidence_chain_completeness": 0.8,
+      "total_claims": 184,
+      "verified_claims": 157,
+      "total_citations": 313,
+      "verified_citations": 313,
       "mean_citation_validity": 0.8,
       "weighted_citation_validity": 1,
-      "verified_claim_rate": 0.8333,
-      "mean_wall_seconds": 30.73,
-      "p50_wall_seconds": 10.12,
-      "p95_wall_seconds": 104.16,
-      "total_wall_seconds": 921.88,
-      "total_tokens": 712290,
-      "mean_tokens": 23743,
-      "total_estimated_cost_usd": 0.313408,
-      "mean_estimated_cost_usd": 0.010447,
+      "verified_claim_rate": 0.8533,
+      "mean_wall_seconds": 31.16,
+      "p50_wall_seconds": 15.82,
+      "p95_wall_seconds": 91.43,
+      "total_wall_seconds": 934.8,
+      "total_tokens": 341304,
+      "mean_tokens": 11376.8,
+      "total_estimated_cost_usd": 0.150172,
+      "mean_estimated_cost_usd": 0.005006,
       "assumed_usd_per_1m_tokens": 0.44,
       "socbench": {
         "efficacy": {
@@ -52,26 +52,26 @@
           "f1": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mitre_recall": 1,
-          "mean_evidence_chain_completeness": 0.85
+          "mitre_recall": 0.95,
+          "mean_evidence_chain_completeness": 0.8
         },
         "latency": {
-          "mean_wall_seconds": 30.73,
-          "p50_wall_seconds": 10.12,
-          "p95_wall_seconds": 104.16,
-          "total_wall_seconds": 921.88
+          "mean_wall_seconds": 31.16,
+          "p50_wall_seconds": 15.82,
+          "p95_wall_seconds": 91.43,
+          "total_wall_seconds": 934.8
         },
         "cost": {
-          "total_tokens": 712290,
-          "mean_tokens": 23743,
-          "total_estimated_cost_usd": 0.313408,
-          "mean_estimated_cost_usd": 0.010447,
+          "total_tokens": 341304,
+          "mean_tokens": 11376.8,
+          "total_estimated_cost_usd": 0.150172,
+          "mean_estimated_cost_usd": 0.005006,
           "assumed_usd_per_1m_tokens": 0.44
         },
         "reliability": {
           "mean_citation_validity": 0.8,
           "weighted_citation_validity": 1,
-          "verified_claim_rate": 0.8333,
+          "verified_claim_rate": 0.8533,
           "error_count": 0,
           "llm_errors_total": 0
         }
@@ -89,8 +89,8 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 102.89,
-          "mean_tokens": 88247
+          "mean_wall_seconds": 91.36,
+          "mean_tokens": 44941.5
         },
         "anti_forensics_evasion": {
           "category": "anti_forensics_evasion",
@@ -104,8 +104,8 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 41.5,
-          "mean_tokens": 20618.67
+          "mean_wall_seconds": 33.27,
+          "mean_tokens": 4268
         },
         "benign": {
           "category": "benign",
@@ -119,8 +119,8 @@
           "recall": 0,
           "fpr": 0,
           "signal_recall": 0,
-          "mean_wall_seconds": 6.72,
-          "mean_tokens": 3924.1
+          "mean_wall_seconds": 9.14,
+          "mean_tokens": 4490.4
         },
         "cloud_k8s_audit": {
           "category": "cloud_k8s_audit",
@@ -134,8 +134,8 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 18.49,
-          "mean_tokens": 15049.33
+          "mean_wall_seconds": 20.88,
+          "mean_tokens": 894
         },
         "credential_lateral": {
           "category": "credential_lateral",
@@ -149,8 +149,8 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 33.88,
-          "mean_tokens": 18214.5
+          "mean_wall_seconds": 34.64,
+          "mean_tokens": 10531.5
         },
         "linux_host_auditd": {
           "category": "linux_host_auditd",
@@ -164,8 +164,8 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 91.04,
-          "mean_tokens": 97372.5
+          "mean_wall_seconds": 83.52,
+          "mean_tokens": 35957
         },
         "lolbins_obfuscation": {
           "category": "lolbins_obfuscation",
@@ -179,8 +179,8 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 23.13,
-          "mean_tokens": 10512.5
+          "mean_wall_seconds": 24.17,
+          "mean_tokens": 4186.25
         },
         "web_network_c2": {
           "category": "web_network_c2",
@@ -194,8 +194,8 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 31.65,
-          "mean_tokens": 29081.75
+          "mean_wall_seconds": 41.31,
+          "mean_tokens": 20327.25
         }
       }
     },
@@ -226,10 +226,10 @@
       "mean_citation_validity": 0.8,
       "weighted_citation_validity": 1,
       "verified_claim_rate": 0.9301,
-      "mean_wall_seconds": 0.49,
-      "p50_wall_seconds": 0.14,
-      "p95_wall_seconds": 2.05,
-      "total_wall_seconds": 14.71,
+      "mean_wall_seconds": 0.52,
+      "p50_wall_seconds": 0.12,
+      "p95_wall_seconds": 2.35,
+      "total_wall_seconds": 15.71,
       "total_tokens": 0,
       "mean_tokens": 0,
       "total_estimated_cost_usd": 0,
@@ -245,10 +245,10 @@
           "mean_evidence_chain_completeness": 0.775
         },
         "latency": {
-          "mean_wall_seconds": 0.49,
-          "p50_wall_seconds": 0.14,
-          "p95_wall_seconds": 2.05,
-          "total_wall_seconds": 14.71
+          "mean_wall_seconds": 0.52,
+          "p50_wall_seconds": 0.12,
+          "p95_wall_seconds": 2.35,
+          "total_wall_seconds": 15.71
         },
         "cost": {
           "total_tokens": 0,
@@ -278,7 +278,7 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 0.1,
+          "mean_wall_seconds": 0.11,
           "mean_tokens": 0
         },
         "anti_forensics_evasion": {
@@ -293,7 +293,7 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 0.29,
+          "mean_wall_seconds": 0.38,
           "mean_tokens": 0
         },
         "benign": {
@@ -308,7 +308,7 @@
           "recall": 0,
           "fpr": 0,
           "signal_recall": 0,
-          "mean_wall_seconds": 0.62,
+          "mean_wall_seconds": 0.8,
           "mean_tokens": 0
         },
         "cloud_k8s_audit": {
@@ -323,7 +323,7 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 0.36,
+          "mean_wall_seconds": 0.15,
           "mean_tokens": 0
         },
         "credential_lateral": {
@@ -353,7 +353,7 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 0.24,
+          "mean_wall_seconds": 0.23,
           "mean_tokens": 0
         },
         "lolbins_obfuscation": {
@@ -368,7 +368,7 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 0.41,
+          "mean_wall_seconds": 0.24,
           "mean_tokens": 0
         },
         "web_network_c2": {
@@ -383,7 +383,7 @@
           "recall": 1,
           "fpr": 0,
           "signal_recall": 1,
-          "mean_wall_seconds": 1.04,
+          "mean_wall_seconds": 1.1,
           "mean_tokens": 0
         }
       }
@@ -397,16 +397,16 @@
       "f1_delta": 0,
       "multi_hop_reasoning_gain": 0,
       "signal_recall_delta": 0,
-      "mitre_recall_delta": 0.05,
-      "evidence_chain_completeness_delta": 0.075,
+      "mitre_recall_delta": 0,
+      "evidence_chain_completeness_delta": 0.025,
       "citation_validity_delta": 0,
-      "mean_wall_seconds_delta": 30.24,
-      "p50_wall_seconds_delta": 9.98,
-      "p95_wall_seconds_delta": 102.11,
-      "total_tokens": 712290,
-      "mean_tokens": 23743,
-      "total_estimated_cost_usd": 0.313408,
-      "mean_estimated_cost_usd": 0.010447
+      "mean_wall_seconds_delta": 30.64,
+      "p50_wall_seconds_delta": 15.7,
+      "p95_wall_seconds_delta": 89.08,
+      "total_tokens": 341304,
+      "mean_tokens": 11376.8,
+      "total_estimated_cost_usd": 0.150172,
+      "mean_estimated_cost_usd": 0.005006
     }
   ],
   "results": [
@@ -422,7 +422,7 @@
       "verdict": "SUSPICIOUS_ACTIVITY",
       "predicted_class": "INTRUSION",
       "confidence_pct": 69.6,
-      "wall_seconds": 0.06,
+      "wall_seconds": 0.07,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 1,
@@ -519,7 +519,7 @@
       "verdict": "SUSPICIOUS_ACTIVITY",
       "predicted_class": "INTRUSION",
       "confidence_pct": 54.1,
-      "wall_seconds": 0.08,
+      "wall_seconds": 1,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 6,
@@ -552,7 +552,7 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 97.4,
-      "wall_seconds": 0.74,
+      "wall_seconds": 0.1,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 18,
@@ -580,7 +580,7 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 88.5,
-      "wall_seconds": 0.23,
+      "wall_seconds": 1.15,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 28,
@@ -646,7 +646,7 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 64.2,
-      "wall_seconds": 0.24,
+      "wall_seconds": 1.16,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 27,
@@ -742,7 +742,7 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 88.5,
-      "wall_seconds": 4.78,
+      "wall_seconds": 4.71,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 14273,
@@ -843,7 +843,7 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 88.8,
-      "wall_seconds": 0.85,
+      "wall_seconds": 0.22,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 11,
@@ -971,7 +971,7 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 57.5,
-      "wall_seconds": 0.15,
+      "wall_seconds": 0.14,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 20,
@@ -1003,7 +1003,7 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 70.1,
-      "wall_seconds": 0.32,
+      "wall_seconds": 0.31,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 43,
@@ -1030,7 +1030,7 @@
       "verdict": "SUSPICIOUS_ACTIVITY",
       "predicted_class": "INTRUSION",
       "confidence_pct": 54.1,
-      "wall_seconds": 0.69,
+      "wall_seconds": 0.05,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 3,
@@ -1127,7 +1127,7 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 99,
-      "wall_seconds": 0.77,
+      "wall_seconds": 0.74,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 133,
@@ -1191,7 +1191,7 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 82.1,
-      "wall_seconds": 0.68,
+      "wall_seconds": 0.65,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 5,
@@ -1255,7 +1255,7 @@
       "verdict": "SUSPICIOUS_ACTIVITY",
       "predicted_class": "INTRUSION",
       "confidence_pct": 69.6,
-      "wall_seconds": 3.03,
+      "wall_seconds": 3.32,
       "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 1,
@@ -1286,26 +1286,26 @@
       ],
       "verdict": "SUSPICIOUS_ACTIVITY",
       "predicted_class": "INTRUSION",
-      "confidence_pct": 49.6,
-      "wall_seconds": 117.3,
-      "total_tokens": 121369,
+      "confidence_pct": 49.9,
+      "wall_seconds": 94.85,
+      "total_tokens": 40812,
       "tokens_by_phase": {
-        "critic": 13504,
-        "map": 23388,
-        "planner": 6544,
-        "reduce": 879,
-        "tool": 77054
+        "critic": 11090,
+        "map": 12763,
+        "planner": 2743,
+        "reduce": 895,
+        "tool": 13321
       },
-      "estimated_cost_usd": 0.053402,
+      "estimated_cost_usd": 0.017957,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 1,
       "facts_count": 1,
-      "unverified_count": 5,
+      "unverified_count": 3,
       "rule_matches_count": 0,
-      "total_claims": 12,
+      "total_claims": 10,
       "verified_claims": 4,
-      "total_citations": 12,
-      "verified_citations": 12,
+      "total_citations": 10,
+      "verified_citations": 10,
       "citation_validity": 1,
       "matched_mitre": [
         "T1059",
@@ -1327,26 +1327,26 @@
       ],
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
-      "confidence_pct": 56.9,
-      "wall_seconds": 88.47,
-      "total_tokens": 55125,
+      "confidence_pct": 58.5,
+      "wall_seconds": 87.87,
+      "total_tokens": 49071,
       "tokens_by_phase": {
-        "critic": 16550,
-        "map": 20794,
-        "planner": 4479,
-        "reduce": 4261,
-        "tool": 9041
+        "critic": 16192,
+        "map": 13789,
+        "planner": 4506,
+        "reduce": 4032,
+        "tool": 10552
       },
-      "estimated_cost_usd": 0.024255,
+      "estimated_cost_usd": 0.021591,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 17,
-      "facts_count": 13,
-      "unverified_count": 1,
+      "facts_count": 12,
+      "unverified_count": 2,
       "rule_matches_count": 7,
-      "total_claims": 29,
-      "verified_claims": 27,
-      "total_citations": 53,
-      "verified_citations": 53,
+      "total_claims": 25,
+      "verified_claims": 23,
+      "total_citations": 41,
+      "verified_citations": 41,
       "citation_validity": 1,
       "matched_mitre": [
         "T1546",
@@ -1367,23 +1367,22 @@
       ],
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
-      "confidence_pct": 92.1,
-      "wall_seconds": 60.67,
-      "total_tokens": 34409,
+      "confidence_pct": 95.7,
+      "wall_seconds": 21.32,
+      "total_tokens": 7935,
       "tokens_by_phase": {
-        "critic": 8224,
-        "map": 20041,
-        "reduce": 918,
-        "tool": 5226
+        "critic": 2400,
+        "map": 4427,
+        "reduce": 1108
       },
-      "estimated_cost_usd": 0.01514,
+      "estimated_cost_usd": 0.003491,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 3,
-      "facts_count": 2,
-      "unverified_count": 1,
+      "facts_count": 3,
+      "unverified_count": 0,
       "rule_matches_count": 1,
       "total_claims": 4,
-      "verified_claims": 3,
+      "verified_claims": 4,
       "total_citations": 4,
       "verified_citations": 4,
       "citation_validity": 1,
@@ -1404,27 +1403,25 @@
         "T1068",
         "T1003.001"
       ],
-      "verdict": "CONFIRMED_INTRUSION",
+      "verdict": "SUSPICIOUS_ACTIVITY",
       "predicted_class": "INTRUSION",
-      "confidence_pct": 91.4,
-      "wall_seconds": 59.48,
-      "total_tokens": 26388,
+      "confidence_pct": 54.1,
+      "wall_seconds": 72.2,
+      "total_tokens": 3814,
       "tokens_by_phase": {
-        "critic": 9251,
-        "map": 12209,
-        "reduce": 956,
-        "tool": 3972
+        "critic": 3134,
+        "reduce": 680
       },
-      "estimated_cost_usd": 0.011611,
+      "estimated_cost_usd": 0.001678,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 6,
-      "facts_count": 2,
-      "unverified_count": 1,
+      "facts_count": 1,
+      "unverified_count": 0,
       "rule_matches_count": 3,
-      "total_claims": 7,
-      "verified_claims": 6,
-      "total_citations": 15,
-      "verified_citations": 15,
+      "total_claims": 3,
+      "verified_claims": 3,
+      "total_citations": 6,
+      "verified_citations": 6,
       "citation_validity": 1,
       "matched_mitre": [
         "T1003.001"
@@ -1447,12 +1444,12 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 97.4,
-      "wall_seconds": 4.36,
-      "total_tokens": 1059,
+      "wall_seconds": 6.28,
+      "total_tokens": 1055,
       "tokens_by_phase": {
-        "reduce": 1059
+        "reduce": 1055
       },
-      "estimated_cost_usd": 0.000466,
+      "estimated_cost_usd": 0.000464,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 18,
       "facts_count": 2,
@@ -1479,13 +1476,13 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 88.5,
-      "wall_seconds": 9.57,
-      "total_tokens": 5380,
+      "wall_seconds": 6.69,
+      "total_tokens": 5406,
       "tokens_by_phase": {
         "map": 4669,
-        "reduce": 711
+        "reduce": 737
       },
-      "estimated_cost_usd": 0.002367,
+      "estimated_cost_usd": 0.002379,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 28,
       "facts_count": 0,
@@ -1506,13 +1503,13 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 88.5,
-      "wall_seconds": 4.16,
-      "total_tokens": 2614,
+      "wall_seconds": 5.54,
+      "total_tokens": 2599,
       "tokens_by_phase": {
-        "map": 1902,
-        "reduce": 712
+        "map": 1901,
+        "reduce": 698
       },
-      "estimated_cost_usd": 0.00115,
+      "estimated_cost_usd": 0.001144,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 5,
       "facts_count": 0,
@@ -1533,13 +1530,13 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 88.5,
-      "wall_seconds": 8.9,
-      "total_tokens": 2551,
+      "wall_seconds": 12.94,
+      "total_tokens": 2573,
       "tokens_by_phase": {
         "map": 1799,
-        "reduce": 752
+        "reduce": 774
       },
-      "estimated_cost_usd": 0.001122,
+      "estimated_cost_usd": 0.001132,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 4,
       "facts_count": 0,
@@ -1560,13 +1557,13 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 64.2,
-      "wall_seconds": 6.57,
-      "total_tokens": 4190,
+      "wall_seconds": 8.66,
+      "total_tokens": 4210,
       "tokens_by_phase": {
-        "map": 3311,
-        "reduce": 879
+        "map": 3310,
+        "reduce": 900
       },
-      "estimated_cost_usd": 0.001844,
+      "estimated_cost_usd": 0.001852,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 27,
       "facts_count": 0,
@@ -1589,13 +1586,13 @@
       "verdict": "INCONCLUSIVE_EVIDENCE_GAP",
       "predicted_class": "INCONCLUSIVE",
       "confidence_pct": 19.9,
-      "wall_seconds": 4.84,
-      "total_tokens": 3430,
+      "wall_seconds": 4.94,
+      "total_tokens": 3437,
       "tokens_by_phase": {
         "map": 2542,
-        "reduce": 888
+        "reduce": 895
       },
-      "estimated_cost_usd": 0.001509,
+      "estimated_cost_usd": 0.001512,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 24,
       "facts_count": 0,
@@ -1618,13 +1615,13 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 88.5,
-      "wall_seconds": 5.06,
-      "total_tokens": 2798,
+      "wall_seconds": 5.44,
+      "total_tokens": 2791,
       "tokens_by_phase": {
         "map": 2171,
-        "reduce": 627
+        "reduce": 620
       },
-      "estimated_cost_usd": 0.001231,
+      "estimated_cost_usd": 0.001228,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 6,
       "facts_count": 0,
@@ -1647,13 +1644,13 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 88.5,
-      "wall_seconds": 6.47,
-      "total_tokens": 3102,
+      "wall_seconds": 16.54,
+      "total_tokens": 3094,
       "tokens_by_phase": {
         "map": 2466,
-        "reduce": 636
+        "reduce": 628
       },
-      "estimated_cost_usd": 0.001365,
+      "estimated_cost_usd": 0.001361,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 7,
       "facts_count": 0,
@@ -1676,13 +1673,14 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 88.5,
-      "wall_seconds": 10.66,
-      "total_tokens": 10758,
+      "wall_seconds": 15.39,
+      "total_tokens": 16395,
       "tokens_by_phase": {
-        "map": 10051,
-        "reduce": 707
+        "map": 6315,
+        "reduce": 723,
+        "tool": 9357
       },
-      "estimated_cost_usd": 0.004734,
+      "estimated_cost_usd": 0.007214,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 14273,
       "facts_count": 0,
@@ -1703,13 +1701,13 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 88.5,
-      "wall_seconds": 4.36,
-      "total_tokens": 2889,
+      "wall_seconds": 6.83,
+      "total_tokens": 2882,
       "tokens_by_phase": {
-        "map": 2167,
-        "reduce": 722
+        "map": 2166,
+        "reduce": 716
       },
-      "estimated_cost_usd": 0.001271,
+      "estimated_cost_usd": 0.001268,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 4,
       "facts_count": 0,
@@ -1730,13 +1728,13 @@
       "verdict": "BENIGN_OPERATIONS",
       "predicted_class": "BENIGN",
       "confidence_pct": 88.5,
-      "wall_seconds": 6.58,
-      "total_tokens": 1529,
+      "wall_seconds": 8.46,
+      "total_tokens": 1517,
       "tokens_by_phase": {
         "planner": 854,
-        "reduce": 675
+        "reduce": 663
       },
-      "estimated_cost_usd": 0.000673,
+      "estimated_cost_usd": 0.000667,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 7,
       "facts_count": 0,
@@ -1760,25 +1758,17 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 96.4,
-      "wall_seconds": 48.49,
-      "total_tokens": 42464,
-      "tokens_by_phase": {
-        "critic": 8154,
-        "map": 15783,
-        "planner": 4394,
-        "reduce": 2717,
-        "tool": 11416
-      },
-      "estimated_cost_usd": 0.018684,
+      "wall_seconds": 45.15,
+      "total_tokens": 0,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 8,
-      "facts_count": 9,
+      "facts_count": 5,
       "unverified_count": 0,
       "rule_matches_count": 3,
-      "total_claims": 22,
-      "verified_claims": 22,
-      "total_citations": 43,
-      "verified_citations": 43,
+      "total_claims": 16,
+      "verified_claims": 16,
+      "total_citations": 26,
+      "verified_citations": 26,
       "citation_validity": 1,
       "matched_mitre": [
         "T1562.008"
@@ -1800,12 +1790,12 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 88.8,
-      "wall_seconds": 3.83,
-      "total_tokens": 1438,
+      "wall_seconds": 14.48,
+      "total_tokens": 1451,
       "tokens_by_phase": {
-        "reduce": 1438
+        "reduce": 1451
       },
-      "estimated_cost_usd": 0.000633,
+      "estimated_cost_usd": 0.000638,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 11,
       "facts_count": 4,
@@ -1837,12 +1827,12 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 88.6,
-      "wall_seconds": 3.15,
-      "total_tokens": 1246,
+      "wall_seconds": 3,
+      "total_tokens": 1231,
       "tokens_by_phase": {
-        "reduce": 1246
+        "reduce": 1231
       },
-      "estimated_cost_usd": 0.000548,
+      "estimated_cost_usd": 0.000542,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 5,
       "facts_count": 2,
@@ -1872,12 +1862,12 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 98.9,
-      "wall_seconds": 3.92,
-      "total_tokens": 1105,
+      "wall_seconds": 6.01,
+      "total_tokens": 1107,
       "tokens_by_phase": {
-        "reduce": 1105
+        "reduce": 1107
       },
-      "estimated_cost_usd": 0.000486,
+      "estimated_cost_usd": 0.000487,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 9,
       "facts_count": 3,
@@ -1908,15 +1898,15 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 86.8,
-      "wall_seconds": 63.83,
-      "total_tokens": 35324,
+      "wall_seconds": 63.27,
+      "total_tokens": 19956,
       "tokens_by_phase": {
-        "critic": 9741,
-        "map": 17048,
-        "reduce": 989,
-        "tool": 7546
+        "critic": 9401,
+        "map": 5643,
+        "reduce": 891,
+        "tool": 4021
       },
-      "estimated_cost_usd": 0.015543,
+      "estimated_cost_usd": 0.008781,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 3,
       "facts_count": 2,
@@ -1945,27 +1935,27 @@
         "T1505.003",
         "T1059.004"
       ],
-      "verdict": "SUSPICIOUS_ACTIVITY",
+      "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
-      "confidence_pct": 63.8,
-      "wall_seconds": 65.09,
-      "total_tokens": 42035,
+      "confidence_pct": 63.9,
+      "wall_seconds": 72.69,
+      "total_tokens": 26525,
       "tokens_by_phase": {
-        "critic": 10277,
-        "map": 20869,
-        "reduce": 1232,
-        "tool": 9657
+        "critic": 12086,
+        "map": 7454,
+        "reduce": 1595,
+        "tool": 5390
       },
-      "estimated_cost_usd": 0.018495,
+      "estimated_cost_usd": 0.011671,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 20,
-      "facts_count": 2,
+      "facts_count": 4,
       "unverified_count": 1,
       "rule_matches_count": 0,
-      "total_claims": 8,
-      "verified_claims": 7,
-      "total_citations": 13,
-      "verified_citations": 13,
+      "total_claims": 10,
+      "verified_claims": 9,
+      "total_citations": 28,
+      "verified_citations": 28,
       "citation_validity": 1,
       "matched_mitre": [
         "T1059.004"
@@ -1986,34 +1976,27 @@
       ],
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
-      "confidence_pct": 70.9,
-      "wall_seconds": 116.99,
-      "total_tokens": 152710,
+      "confidence_pct": 70.6,
+      "wall_seconds": 94.34,
+      "total_tokens": 45389,
       "tokens_by_phase": {
-        "critic": 21479,
-        "map": 38870,
-        "planner": 4993,
-        "reduce": 2586,
-        "tool": 84782
+        "map": 12430,
+        "planner": 5036,
+        "tool": 27923
       },
-      "estimated_cost_usd": 0.067192,
+      "estimated_cost_usd": 0.019971,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 43,
-      "facts_count": 7,
-      "unverified_count": 9,
+      "facts_count": 3,
+      "unverified_count": 5,
       "rule_matches_count": 3,
-      "total_claims": 28,
-      "verified_claims": 17,
-      "total_citations": 155,
-      "verified_citations": 155,
+      "total_claims": 13,
+      "verified_claims": 8,
+      "total_citations": 32,
+      "verified_citations": 32,
       "citation_validity": 1,
-      "matched_mitre": [
-        "T1110.001",
-        "T1078"
-      ],
-      "evidence_chain_completeness": 1,
       "signal_detected": true,
-      "mitre_hit": true,
+      "mitre_hit": false,
       "delta_resolved": false
     },
     {
@@ -2027,24 +2010,23 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 97.4,
-      "wall_seconds": 22.11,
-      "total_tokens": 15286,
+      "wall_seconds": 16.24,
+      "total_tokens": 5478,
       "tokens_by_phase": {
-        "critic": 2257,
-        "map": 9658,
-        "reduce": 1068,
-        "tool": 2303
+        "critic": 2198,
+        "map": 2212,
+        "reduce": 1068
       },
-      "estimated_cost_usd": 0.006726,
+      "estimated_cost_usd": 0.00241,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 3,
       "facts_count": 2,
       "unverified_count": 0,
       "rule_matches_count": 0,
-      "total_claims": 7,
-      "verified_claims": 7,
-      "total_citations": 13,
-      "verified_citations": 13,
+      "total_claims": 5,
+      "verified_claims": 5,
+      "total_citations": 8,
+      "verified_citations": 8,
       "citation_validity": 1,
       "matched_mitre": [
         "T1218.010"
@@ -2062,27 +2044,26 @@
       "expected_mitre": [
         "T1218"
       ],
-      "verdict": "CONFIRMED_INTRUSION",
+      "verdict": "SUSPICIOUS_ACTIVITY",
       "predicted_class": "INTRUSION",
-      "confidence_pct": 95.4,
-      "wall_seconds": 60.99,
-      "total_tokens": 23559,
+      "confidence_pct": 52.6,
+      "wall_seconds": 68.78,
+      "total_tokens": 8015,
       "tokens_by_phase": {
-        "critic": 8615,
-        "map": 11003,
-        "reduce": 990,
-        "tool": 2951
+        "critic": 4802,
+        "map": 2539,
+        "reduce": 674
       },
-      "estimated_cost_usd": 0.010366,
+      "estimated_cost_usd": 0.003527,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 4,
-      "facts_count": 2,
+      "facts_count": 1,
       "unverified_count": 1,
       "rule_matches_count": 1,
-      "total_claims": 5,
-      "verified_claims": 4,
-      "total_citations": 8,
-      "verified_citations": 8,
+      "total_claims": 4,
+      "verified_claims": 3,
+      "total_citations": 4,
+      "verified_citations": 4,
       "citation_validity": 1,
       "matched_mitre": [
         "T1218"
@@ -2105,12 +2086,12 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 97.4,
-      "wall_seconds": 4.6,
-      "total_tokens": 949,
+      "wall_seconds": 5.08,
+      "total_tokens": 953,
       "tokens_by_phase": {
-        "reduce": 949
+        "reduce": 953
       },
-      "estimated_cost_usd": 0.000418,
+      "estimated_cost_usd": 0.000419,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 9,
       "facts_count": 2,
@@ -2142,12 +2123,12 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 99,
-      "wall_seconds": 4.82,
-      "total_tokens": 2256,
+      "wall_seconds": 6.56,
+      "total_tokens": 2299,
       "tokens_by_phase": {
-        "reduce": 2256
+        "reduce": 2299
       },
-      "estimated_cost_usd": 0.000993,
+      "estimated_cost_usd": 0.001012,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 133,
       "facts_count": 7,
@@ -2177,16 +2158,16 @@
       ],
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
-      "confidence_pct": 92.2,
-      "wall_seconds": 35.78,
-      "total_tokens": 40983,
+      "confidence_pct": 98.3,
+      "wall_seconds": 36.32,
+      "total_tokens": 42181,
       "tokens_by_phase": {
-        "critic": 1961,
-        "map": 10282,
-        "reduce": 1556,
-        "tool": 27184
+        "critic": 1700,
+        "map": 17616,
+        "reduce": 1192,
+        "tool": 21673
       },
-      "estimated_cost_usd": 0.018033,
+      "estimated_cost_usd": 0.01856,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 211,
       "facts_count": 2,
@@ -2194,8 +2175,8 @@
       "rule_matches_count": 0,
       "total_claims": 5,
       "verified_claims": 5,
-      "total_citations": 62,
-      "verified_citations": 62,
+      "total_citations": 22,
+      "verified_citations": 22,
       "citation_validity": 1,
       "matched_mitre": [
         "T1071.004"
@@ -2217,15 +2198,15 @@
       "verdict": "CONFIRMED_INTRUSION",
       "predicted_class": "INTRUSION",
       "confidence_pct": 92.2,
-      "wall_seconds": 20.19,
-      "total_tokens": 19226,
+      "wall_seconds": 22.78,
+      "total_tokens": 11529,
       "tokens_by_phase": {
-        "critic": 1448,
-        "map": 11995,
-        "reduce": 1146,
-        "tool": 4637
+        "critic": 1565,
+        "map": 6188,
+        "reduce": 1172,
+        "tool": 2604
       },
-      "estimated_cost_usd": 0.008459,
+      "estimated_cost_usd": 0.005073,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 5,
       "facts_count": 2,
@@ -2253,27 +2234,27 @@
         "T1071.001",
         "T1573"
       ],
-      "verdict": "CONFIRMED_INTRUSION",
+      "verdict": "SUSPICIOUS_ACTIVITY",
       "predicted_class": "INTRUSION",
-      "confidence_pct": 87.6,
-      "wall_seconds": 27.86,
-      "total_tokens": 18838,
+      "confidence_pct": 52.6,
+      "wall_seconds": 58.14,
+      "total_tokens": 15367,
       "tokens_by_phase": {
-        "critic": 1973,
-        "map": 11556,
-        "reduce": 1230,
-        "tool": 4079
+        "critic": 7951,
+        "map": 3296,
+        "reduce": 863,
+        "tool": 3257
       },
-      "estimated_cost_usd": 0.008289,
+      "estimated_cost_usd": 0.006761,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 5,
-      "facts_count": 2,
-      "unverified_count": 0,
+      "facts_count": 1,
+      "unverified_count": 1,
       "rule_matches_count": 0,
       "total_claims": 5,
-      "verified_claims": 5,
-      "total_citations": 10,
-      "verified_citations": 10,
+      "verified_claims": 4,
+      "total_citations": 6,
+      "verified_citations": 6,
       "citation_validity": 1,
       "matched_mitre": [
         "T1071.001",
@@ -2295,15 +2276,14 @@
       "verdict": "SUSPICIOUS_ACTIVITY",
       "predicted_class": "INTRUSION",
       "confidence_pct": 98.8,
-      "wall_seconds": 42.78,
-      "total_tokens": 37280,
+      "wall_seconds": 48.01,
+      "total_tokens": 12232,
       "tokens_by_phase": {
-        "critic": 5415,
-        "map": 22997,
-        "reduce": 1445,
-        "tool": 7423
+        "critic": 5640,
+        "map": 5278,
+        "reduce": 1314
       },
-      "estimated_cost_usd": 0.016403,
+      "estimated_cost_usd": 0.005382,
       "llm_model": "deepseek-v4.1-flash-1214",
       "ingested_records": 1,
       "facts_count": 3,
